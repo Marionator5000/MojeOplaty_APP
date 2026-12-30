@@ -1,0 +1,38 @@
+name: Sprawdź klucz podpisu
+
+# Uruchamiany tylko ręcznie. Sprawdza, czy sekrety środowiska "wydanie"
+# otwierają właściwy klucz. Nie buduje i nie wydaje aplikacji.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sprawdz-klucz
+  cancel-in-progress: true
+
+jobs:
+  klucz:
+    runs-on: ubuntu-latest
+    environment: wydanie
+    timeout-minutes: 5
+    steps:
+      - name: Porównaj odcisk klucza
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          OCZEKIWANY: 8B:A5:CC:31:4C:E1:D6:19:D8:17:8A:02:00:24:0D:F7:7F:C3:D3:68:1C:A6:D1:DB:3B:4B:1C:B9:9B:22:74:F5
+        run: |
+          set -euo pipefail
+          umask 077
+          blad() { echo "::error::$1"; exit 1; }
+          [ -n "$KEYSTORE_BASE64" ] || blad "Brak sekretu KEYSTORE_BASE64 w środowisku wydanie."
+          [ -n "$KEYSTORE_PASSWORD" ] || blad "Brak sekretu KEYSTORE_PASSWORD w środowisku wydanie."
+          plik="$RUNNER_TEMP/klucz.p12"
+          trap 'rm -f "$plik"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$plik" 2>/dev/null || blad "KEYSTORE_BASE64 jest niepełny albo uszkodzony."
+          dane=$(LC_ALL=C keytool -J-Duser.language=en -list -v -keystore "$plik" -storetype PKCS12 -storepass:env KEYSTORE_PASSWORD -alias moje-oplaty 2>/dev/null) || blad "Hasło nie pasuje do klucza albo brakuje aliasu moje-oplaty."
+          grep -q PrivateKeyEntry <<< "$dane" || blad "Plik nie zawiera klucza prywatnego."
+          odcisk=$(sed -n 's/^[[:space:]]*SHA256: //p' <<< "$dane" | head -1)
+          [ "$odcisk" = "$OCZEKIWANY" ] || blad "To inny klucz. Odcisk: $odcisk"
+          echo "Klucz, hasło i odcisk się zgadzają." | tee -a "$GITHUB_STEP_SUMMARY"
