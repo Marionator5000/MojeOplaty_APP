@@ -9,3 +9,14 @@
 | 2026-12-31 | Repozytorium publiczne | Darmowe budowanie i strona | Repozytorium prywatne i osobne `-releases` |
 | 2026-12-31 | Odczyt PDF i zdjęć poza wersją 1 | Około 3 wpisy miesięcznie, duże ryzyko, mały zysk | Automatyczny odczyt faktur |
 | 2026-12-31 | `applicationId` = `io.github.marionator5000.rachunki` | Neutralny, nie zależy od nazwy aplikacji | Identyfikator z nazwą |
+| 2026-12-31 | Klucz podpisu ma tylko właściciel, a do wydań służy środowisko GitHub `wydanie` z ręcznym zatwierdzaniem | Żadne wydanie nie wyjdzie bez zgody właściciela | Klucz w sekretach całego repozytorium |
+
+## Klucz podpisu
+
+Odcisk certyfikatu (SHA-256, jawny):
+
+```
+8B:A5:CC:31:4C:E1:D6:19:D8:17:8A:02:00:24:0D:F7:7F:C3:D3:68:1C:A6:D1:DB:3B:4B:1C:B9:9B:22:74:F5
+```
+
+Każde wydanie musi mieć ten odcisk. Inny oznacza, że aplikacji nie da się zaktualizować bez odinstalowania.
