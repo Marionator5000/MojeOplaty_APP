@@ -1,0 +1,31 @@
+# Klucze i hasła
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+secrets.properties
+.env*
+client_secret*.json
+google-services.json
+
+# Prywatne dane: rachunki, import, kopie
+/dane/
+/prywatne/
+moje-oplaty-*.json
+moje-oplaty*.csv
+*.ods
+*.xlsx
+*.pdf
+
+# Android i Gradle
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+*.apk
+*.aab
+.kotlin/
+captures/
+.cxx/
