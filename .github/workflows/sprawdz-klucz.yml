@@ -1,6 +1,6 @@
 name: Sprawdź klucz podpisu
 
-# Uruchamiany tylko ręcznie. Sprawdza, czy sekrety środowiska "wydanie"
+# Uruchamiany tylko ręcznie. Sprawdza, czy sekrety środowiska "Moje Opłaty_wydanie"
 # otwierają właściwy klucz. Nie buduje i nie wydaje aplikacji.
 on:
   workflow_dispatch:
@@ -14,7 +14,7 @@ concurrency:
 jobs:
   klucz:
     runs-on: ubuntu-latest
-    environment: wydanie
+    environment: "Moje Opłaty_wydanie"
     timeout-minutes: 5
     steps:
       - name: Porównaj odcisk klucza
@@ -26,8 +26,8 @@ jobs:
           set -euo pipefail
           umask 077
           blad() { echo "::error::$1"; exit 1; }
-          [ -n "$KEYSTORE_BASE64" ] || blad "Brak sekretu KEYSTORE_BASE64 w środowisku wydanie."
-          [ -n "$KEYSTORE_PASSWORD" ] || blad "Brak sekretu KEYSTORE_PASSWORD w środowisku wydanie."
+          [ -n "$KEYSTORE_BASE64" ] || blad "Brak sekretu KEYSTORE_BASE64 w środowisku Moje Opłaty_wydanie."
+          [ -n "$KEYSTORE_PASSWORD" ] || blad "Brak sekretu KEYSTORE_PASSWORD w środowisku Moje Opłaty_wydanie."
           plik="$RUNNER_TEMP/klucz.p12"
           trap 'rm -f "$plik"' EXIT
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$plik" 2>/dev/null || blad "KEYSTORE_BASE64 jest niepełny albo uszkodzony."

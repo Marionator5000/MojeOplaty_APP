@@ -9,7 +9,7 @@
 | 2026-12-31 | Repozytorium publiczne | Darmowe budowanie i strona | Repozytorium prywatne i osobne `-releases` |
 | 2026-12-31 | Odczyt PDF i zdjęć poza wersją 1 | Około 3 wpisy miesięcznie, duże ryzyko, mały zysk | Automatyczny odczyt faktur |
 | 2026-12-31 | `applicationId` = `io.github.marionator5000.rachunki` | Neutralny, nie zależy od nazwy aplikacji | Identyfikator z nazwą |
-| 2026-12-31 | Klucz podpisu ma tylko właściciel, a do wydań służy środowisko GitHub `wydanie` z ręcznym zatwierdzaniem | Żadne wydanie nie wyjdzie bez zgody właściciela | Klucz w sekretach całego repozytorium |
+| 2026-12-31 | Klucz podpisu ma tylko właściciel, a do wydań służy środowisko GitHub `Moje Opłaty_wydanie` z ręcznym zatwierdzaniem | Żadne wydanie nie wyjdzie bez zgody właściciela | Klucz w sekretach całego repozytorium |
 
 ## Klucz podpisu
 
