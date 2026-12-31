@@ -1,0 +1,9 @@
+Aplikacja ma już Twoją historię i jej kopię.
+
+- wczytanie historii z pliku, z porównaniem sum lat z arkuszem
+- kopia na Dysku Google po każdej zmianie: 18 najnowszych i po jednej z 12 wcześniejszych miesięcy
+- odtwarzanie z Dysku albo z pliku, z możliwością powrotu do poprzednich danych
+- zapis wszystkich danych do pliku, także bez konta Google
+- tabela CSV na Dysku do otwarcia na komputerze
+
+Rachunków jeszcze nie można dodawać ani zmieniać.

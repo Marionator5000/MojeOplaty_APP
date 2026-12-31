@@ -19,8 +19,11 @@ sealed interface Ekran : NavKey {
     @Serializable data class WczytajPlik(val uri: String) : Ekran
     @Serializable data class WczytajKopie(val id: String) : Ekran
 
-    /** Bez parametrów, bo adres pliku zawiera jego nazwę. */
-    val nazwaWLogu: String get() = javaClass.simpleName.lowercase()
+    /**
+     * Bez parametrów, bo adres pliku zawiera jego nazwę. Nie `simpleName`: po R8 daje ono „Ekran$Rok”,
+     * bo znika informacja o klasach zagnieżdżonych.
+     */
+    val nazwaWLogu: String get() = javaClass.name.substringAfterLast('$').lowercase()
 }
 
 /**

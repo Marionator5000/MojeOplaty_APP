@@ -164,6 +164,6 @@
 
     <string name="o_aplikacji_tytul">O aplikacji</string>
     <string name="o_aplikacji_wersja">Wersja %1$s</string>
-    <string name="o_aplikacji_dane">Dane są tylko na tym tablecie. Aplikacja nie ma reklam ani śledzenia.</string>
+    <string name="o_aplikacji_dane">Dane są na tym tablecie i w kopiach na Twoim Dysku, jeśli go połączysz. Aplikacja nie ma reklam ani śledzenia.</string>
     <string name="o_aplikacji_czcionka">Pismo: IBM Plex, licencja SIL Open Font License 1.1.</string>
 </resources>
