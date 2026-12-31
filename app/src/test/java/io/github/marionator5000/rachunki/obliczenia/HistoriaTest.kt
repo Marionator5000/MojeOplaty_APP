@@ -62,6 +62,21 @@ class HistoriaTest {
         assertEquals(listOf(0L, 0L, 72_000L, 12_000L), h.tabela(2027).kategorie[1].oplaty[0].wiersz.lata)
     }
 
+    @Test fun `wydatki układają kategorie według koloru, a nie kolejności właściciela`() {
+        val w = h.wydatki(2027)
+        assertEquals(listOf("Mieszkanie", "Media"), w.kategorie.map { it.nazwa })
+        assertEquals(listOf(12_000L, 0L), w.miesiace[0])
+        assertEquals(listOf(-2_000L, 0L), w.miesiace[2])
+        assertEquals(12, w.miesiace.size)
+    }
+
+    @Test fun `porównanie lat pomija wskazane kategorie i nie rysuje przyszłości`() {
+        val p = h.porownanie(2027, pominiete = setOf(2L))
+        assertEquals(listOf(12_000L, 0, -2_000) + List(9) { null }, p.ten)
+        assertEquals("internet nie jest wliczony", 10_000L, p.poprzedni!![0])
+        assertNull(h.porownanie(2024, emptySet()).poprzedni)
+    }
+
     @Test fun `cieniowanie idzie od najtańszego do najdroższego`() {
         assertEquals(listOf(0.07f, null, 0.40f, 0.235f), krycie(listOf(1_000, null, 3_000, 2_000)).map { it?.let { k -> Math.round(k * 1000) / 1000f } })
         assertEquals("prawie stała kwota ma jeden odcień", listOf(0.07f, 0.07f), krycie(listOf(10_000, 10_200)))

@@ -40,6 +40,7 @@ fun RokEkran(vm: RokViewModel, doUstawien: () -> Unit, otworzRachunek: ((oplata:
         StanRoku.Blad -> PustyEkran(R.string.dane_blad, R.string.dane_blad_rada)
         is StanRoku.Jest -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), Arrangement.spacedBy(12.dp)) {
             WyborRoku(s.tabela.rok, s.lata, vm::zmienRok, stringResource(R.string.rok_razem, zlote(s.tabela.razem.suma)))
+            WykresyRoku(s, vm::wliczKategorie)
             Panel(stringResource(R.string.rok_tabela), opis = stringResource(R.string.rok_tabela_opis)) {
                 TabelaRokuWidok(s, vm::wyroznij, vm::przestaw, vm::przestawWszystkie, otworzRachunek)
             }

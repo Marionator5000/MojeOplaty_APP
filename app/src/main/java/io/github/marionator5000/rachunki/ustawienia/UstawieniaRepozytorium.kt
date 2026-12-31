@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import io.github.marionator5000.rachunki.aktualizacje.PamiecSprawdzen
 import io.github.marionator5000.rachunki.kopia.PamiecKopii
 import io.github.marionator5000.rachunki.kopia.ZapisKopii
@@ -28,6 +29,13 @@ class UstawieniaRepozytorium(private val magazyn: DataStore<Preferences>) : Pami
 
     suspend fun ustawMotyw(motyw: Motyw) {
         magazyn.edit { it[MOTYW] = motyw.name }
+    }
+
+    /** Kategorie wyłączone z porównania lat. Null, dopóki właściciel niczego nie wybrał. */
+    val pominieteKategorie: Flow<Set<Long>?> = dane.map { p -> p[POMINIETE]?.mapNotNullTo(mutableSetOf()) { it.toLongOrNull() } }.distinctUntilChanged()
+
+    suspend fun ustawPominieteKategorie(kategorie: Set<Long>) {
+        magazyn.edit { p -> p[POMINIETE] = kategorie.mapTo(mutableSetOf()) { it.toString() } }
     }
 
     override suspend fun ostatnieSprawdzenie(): Long? = dane.first()[SPRAWDZENIE]
@@ -71,6 +79,7 @@ class UstawieniaRepozytorium(private val magazyn: DataStore<Preferences>) : Pami
         val OSTATNIA_ZMIANA = longPreferencesKey("ostatnia_zmiana_danych")
         val BEZ_KOPII_OD = longPreferencesKey("bez_kopii_od")
         val OSTATNIA_KOPIA = longPreferencesKey("ostatnia_kopia")
+        val POMINIETE = stringSetPreferencesKey("pominiete_kategorie")
         val BLAD_KOPII = stringPreferencesKey("blad_kopii")
     }
 }

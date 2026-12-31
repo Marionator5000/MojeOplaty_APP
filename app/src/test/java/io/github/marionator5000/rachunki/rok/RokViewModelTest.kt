@@ -28,8 +28,9 @@ class RokViewModelTest {
     @After fun stop() = Dispatchers.resetMain()
 
     private val historia = MutableStateFlow<StanHistorii>(StanHistorii.Jest(Historia(PRZYKLAD)))
+    private val pominiete = MutableStateFlow<Set<Long>?>(null)
     private fun zVm(zapis: SavedStateHandle = SavedStateHandle(), praca: suspend (RokViewModel, () -> StanRoku.Jest) -> Unit) = runTest {
-        val vm = RokViewModel(historia, zapis)
+        val vm = RokViewModel(historia, zapis, pominiete) { pominiete.value = it }
         val zbieranie = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.stan.collect {} }
         vm.stan.first { it != StanRoku.Ladowanie }
         praca(vm) { vm.stan.value as StanRoku.Jest }
@@ -76,10 +77,22 @@ class RokViewModelTest {
         vm.wyroznij(3); assertEquals(null, stan().miesiac)
     }
 
+    @Test fun `kredyt jest na początku wyłączony, a potem decyduje właściciel`() {
+        historia.value = StanHistorii.Jest(Historia(Dane(
+            listOf(Kategoria(1, "Mieszkanie", 1, 1), Kategoria(2, "Kredyty i raty", 2, 2)), listOf(oplata(1, "a", 1), oplata(2, "b", 2)),
+            rachunki = listOf(rachunek(1, 1, "2026-01", 100), rachunek(2, 2, "2026-01", 9_000)),
+        )))
+        zVm { vm, stan ->
+            assertEquals(setOf(2L), stan().pominiete); assertEquals(100L, stan().porownanie.ten[0])
+            vm.wliczKategorie(2, true); assertEquals(emptySet<Long>(), stan().pominiete); assertEquals(9_100L, stan().porownanie.ten[0])
+            vm.wliczKategorie(1, false); assertEquals(9_000L, stan().porownanie.ten[0])
+        }
+    }
+
     @Test fun `pusto i błąd to osobne stany`() = runTest {
         for ((h, oczekiwany) in listOf(StanHistorii.Pusto to StanRoku.Pusto, StanHistorii.Blad to StanRoku.Blad)) {
             historia.value = h
-            assertEquals(oczekiwany, RokViewModel(historia, SavedStateHandle()).stan.first { it != StanRoku.Ladowanie })
+            assertEquals(oczekiwany, RokViewModel(historia, SavedStateHandle(), pominiete) {}.stan.first { it != StanRoku.Ladowanie })
         }
     }
 }

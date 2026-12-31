@@ -118,6 +118,13 @@
     <string name="rok_poprzedni">Poprzedni rok</string>
     <string name="rok_nastepny">Następny rok</string>
     <string name="rok_razem">Razem %1$s</string>
+    <string name="rok_wydatki">Wydatki miesiąc po miesiącu</string>
+    <string name="rok_porownanie">Ten rok i poprzedni</string>
+    <string name="rok_jednostka_zl">Kwoty w złotych. Dotknij, żeby zobaczyć dokładną.</string>
+    <string name="rok_bez">Bez: %1$s</string>
+    <string name="rok_wszystkie_kategorie">Wszystkie kategorie</string>
+    <string name="zmien">Zmień</string>
+    <string name="schowaj">Schowaj</string>
     <string name="rok_tabela">Tabela roku</string>
     <string name="rok_tabela_opis">Kwoty w pełnych złotych. Dotknij miesiąca, żeby go wyróżnić.</string>
     <string name="rok_suma">razem</string>

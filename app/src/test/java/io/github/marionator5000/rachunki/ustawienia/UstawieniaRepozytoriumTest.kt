@@ -35,6 +35,12 @@ class UstawieniaRepozytoriumTest {
         zadanie.cancelAndJoin()
     }
 
+    @Test fun `pusty wybór kategorii to co innego niż brak wyboru`() {
+        uruchom { u, _ -> assertNull(u.pominieteKategorie.first()); u.ustawPominieteKategorie(setOf(3, 7)) }
+        uruchom { u, _ -> assertEquals(setOf(3L, 7L), u.pominieteKategorie.first()); u.ustawPominieteKategorie(emptySet()) }
+        uruchom { u, _ -> assertEquals(emptySet<Long>(), u.pominieteKategorie.first()) }
+    }
+
     @Test fun `na początku motyw jest jak w tablecie, a sprawdzenia nie było`() = uruchom { u, _ ->
         assertEquals(Motyw.SYSTEM, u.motyw.first())
         assertNull(u.ostatnieSprawdzenie())

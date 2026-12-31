@@ -71,7 +71,7 @@ fun Aplikacja(kontener: Kontener) {
             entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator(), rememberViewModelStoreNavEntryDecorator()),
             entryProvider = entryProvider {
                 entry<Ekran.Platnosci> { PlatnosciEkran(dane, doUstawien = { stos.przejdzDo(Ekran.Ustawienia) }) }
-                entry<Ekran.Rok> { RokEkran(viewModel { RokViewModel(kontener.historia, createSavedStateHandle()) }, doUstawien = { stos.przejdzDo(Ekran.Ustawienia) }) }
+                entry<Ekran.Rok> { RokEkran(viewModel { RokViewModel(kontener.historia, createSavedStateHandle(), kontener.ustawienia.pominieteKategorie, kontener.ustawienia::ustawPominieteKategorie) }, doUstawien = { stos.przejdzDo(Ekran.Ustawienia) }) }
                 entry<Ekran.Analiza> { PustyEkran(R.string.pusto_analiza_tytul, R.string.pusto_analiza) }
                 entry<Ekran.Oplaty> { PustyEkran(R.string.pusto_oplaty_tytul, R.string.pusto_oplaty) }
                 entry<Ekran.Ustawienia> {

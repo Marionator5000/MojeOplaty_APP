@@ -26,6 +26,10 @@ data class WierszOplaty(val oplata: Oplata, val wiersz: Wiersz)
 data class WierszKategorii(val kategoria: Kategoria, val wiersz: Wiersz, val oplaty: List<WierszOplaty>)
 data class TabelaRoku(val rok: Int, val porownywaneMiesiace: Int, val kategorie: List<WierszKategorii>, val razem: Wiersz)
 
+/** [miesiace] ma 12 list, każda z kwotami w kolejności [kategorie]. */
+data class WydatkiRoku(val kategorie: List<Kategoria>, val miesiace: List<List<Long>>)
+data class PorownanieLat(val ten: List<Long?>, val poprzedni: List<Long>?)
+
 class Historia(val dane: Dane) {
     val kategorie: List<Kategoria> = dane.kategorie.sortedWith(compareBy({ it.kolejnosc }, { it.id }))
     private val kategoriaOplaty = dane.oplaty.associate { it.id to it.kategoria }
@@ -71,6 +75,20 @@ class Historia(val dane: Dane) {
             },
             wiersz(Zakres.Wszystko, rok),
         )
+    }
+
+    /** Kwoty kategorii w kolejnych miesiącach. Kategorie są według numeru koloru, żeby na wykresie zawsze leżały tak samo. */
+    fun wydatki(rok: Int): WydatkiRoku {
+        val widoczne = kategorie.filter { k -> miesiace(Zakres.Kategoria(k.id), rok).any { it != null } }.sortedWith(compareBy({ it.kolor }, { it.id }))
+        return WydatkiRoku(widoczne, (1..12).map { m -> widoczne.map { kwota(Zakres.Kategoria(it.id), rok, m) } })
+    }
+
+    /** [pominiete] kategorie nie liczą się w żadnym z lat. Miesiące, których jeszcze nie było, są puste, a nie zerowe. */
+    fun porownanie(rok: Int, pominiete: Set<Long>): PorownanieLat {
+        val wliczone = kategorie.filter { it.id !in pominiete }
+        fun suma(r: Int, m: Int) = wliczone.sumOf { kwota(Zakres.Kategoria(it.id), r, m) }
+        val ile = porownywaneMiesiace(rok)
+        return PorownanieLat((1..12).map { m -> if (m <= ile) suma(rok, m) else null }, if (rok - 1 in lata) (1..12).map { suma(rok - 1, it) } else null)
     }
 
     private fun wiersz(z: Zakres, rok: Int) = Wiersz(miesiace(z, rok), kwota(z, rok), zmiana(z, rok), lata.map { kwota(z, it) })
