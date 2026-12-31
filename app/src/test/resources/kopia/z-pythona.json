@@ -1,0 +1,114 @@
+{
+ "format": 1,
+ "aplikacja": "arkusz",
+ "utworzono": "2026-12-31T12:00:00+01:00",
+ "suma": "1e4d0f018c881e7cbb30716de2523749ed894f675b96d38ab86c319223ce2aba",
+ "kontrola": {
+  "2024": 7975,
+  "2025": 700
+ },
+ "dane": {
+  "kategorie": [
+   {
+    "id": 1,
+    "nazwa": "Mieszkanie",
+    "kolejnosc": 1,
+    "kolor": 1
+   }
+  ],
+  "oplaty": [
+   {
+    "id": 1,
+    "kategoria": 1,
+    "nazwa": "Prąd",
+    "skadKwota": "Z_POZYCJAMI",
+    "zwrot": false,
+    "stanyLicznikow": false,
+    "jednostka": "kWh",
+    "vat": 23,
+    "coIleMiesiecy": null,
+    "dzien": null,
+    "przypomnienieDni": null,
+    "pierwszyMiesiac": null,
+    "ostatniMiesiac": null
+   },
+   {
+    "id": 2,
+    "kategoria": 1,
+    "nazwa": "Zwrot",
+    "skadKwota": "Z_RACHUNKU",
+    "zwrot": true,
+    "stanyLicznikow": false,
+    "jednostka": null,
+    "vat": null,
+    "coIleMiesiecy": null,
+    "dzien": null,
+    "przypomnienieDni": null,
+    "pierwszyMiesiac": null,
+    "ostatniMiesiac": null
+   }
+  ],
+  "kwotyOplat": [],
+  "rachunki": [
+   {
+    "id": 1,
+    "oplata": 1,
+    "miesiac": "2024-02",
+    "kwota": 10000,
+    "zaplacony": true,
+    "termin": null,
+    "dataZaplaty": null,
+    "pozycjeZgodne": true,
+    "uwaga": "Zażółć \"gęślą\" / jaźń\nnowa linia\t— …"
+   },
+   {
+    "id": 2,
+    "oplata": 2,
+    "miesiac": "2024-04",
+    "kwota": -2025,
+    "zaplacony": true,
+    "termin": null,
+    "dataZaplaty": null,
+    "pozycjeZgodne": null,
+    "uwaga": null
+   },
+   {
+    "id": 3,
+    "oplata": 1,
+    "miesiac": "2025-01",
+    "kwota": 700,
+    "zaplacony": true,
+    "termin": null,
+    "dataZaplaty": null,
+    "pozycjeZgodne": null,
+    "uwaga": null
+   }
+  ],
+  "zuzycia": [
+   {
+    "rachunek": 1,
+    "okresOd": "2023-12-01",
+    "okresDo": "2024-01-31",
+    "ilosc": 300000
+   }
+  ],
+  "odczytyWody": [],
+  "pozycje": [
+   {
+    "id": 1,
+    "rachunek": 1,
+    "kolejnosc": 1,
+    "nazwa": "Energia czynna",
+    "rodzaj": "ENERGIA",
+    "sposob": "ZA_JEDNOSTKE",
+    "odDnia": "2023-12-01",
+    "doDnia": "2024-01-31",
+    "ilosc": 300000,
+    "cena": 50000,
+    "wartosc": 15000,
+    "vat": 23,
+    "zrodlo": "Z_FAKTURY"
+   }
+  ]
+ }
+}
