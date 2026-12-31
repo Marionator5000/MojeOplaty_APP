@@ -48,6 +48,19 @@ class PlikiLogowTest {
         assertTrue(tekst.endsWith("wpis 099\n"))
     }
 
+    @Test fun `pełne 5 MB da się wczytać, a kopia bierze najnowsze 100 000 znaków`() {
+        val p = pliki()
+        val porcja = (1..1000).joinToString("") { "2026-12-31 10:00:00.000 INFO test wiersz %04d %s\n".format(it, "x".repeat(50)) }
+        repeat(60) { p.dopisz(porcja) }
+        p.dopisz("2026-12-31 10:00:01.000 ERROR test ostatni\n")
+        val calosc = p.wczytaj()
+        assertTrue("${calosc.length}", calosc.length in 4_000_000..5_000_000)
+        assertEquals(Poziom.ERROR, podzielNaWpisy(calosc).last().poziom)
+        val kopia = p.najnowsze(100_000)
+        assertTrue(kopia.length in 99_000..100_000)
+        assertTrue(kopia.startsWith("2026-12-31") && kopia.endsWith("ostatni\n"))
+    }
+
     @Test fun `najnowsze zwraca całość, gdy jest krótka`() {
         val p = pliki()
         p.dopisz("jedyny\n")
