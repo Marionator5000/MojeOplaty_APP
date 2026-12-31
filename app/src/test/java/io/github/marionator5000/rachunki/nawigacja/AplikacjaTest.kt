@@ -13,11 +13,13 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
+import io.github.marionator5000.rachunki.BuildConfig
 import io.github.marionator5000.rachunki.MainActivity
 import io.github.marionator5000.rachunki.MojeOplatyApp
 import io.github.marionator5000.rachunki.aktualizacje.PasekAktualizacji
 import io.github.marionator5000.rachunki.aktualizacje.StanAktualizacji
 import io.github.marionator5000.rachunki.aktualizacje.Wydanie
+import io.github.marionator5000.rachunki.aktualizacje.nazwaWersji
 import io.github.marionator5000.rachunki.wyglad.MojeOplatyMotyw
 import io.github.marionator5000.rachunki.wyglad.Motyw
 import org.junit.After
@@ -102,7 +104,8 @@ class AplikacjaTest {
         ekran.onNodeWithText("Kopiuj").performClick()
         czekajNa("Skopiowano logi")
         val tekst = app.getSystemService(ClipboardManager::class.java).primaryClip!!.getItemAt(0).text.toString()
-        assertTrue(tekst, tekst.startsWith("Moje Opłaty TEST 0.001 (versionCode 1), wariant github"))
+        val kod = BuildConfig.VERSION_CODE
+        assertTrue(tekst, tekst.startsWith("Moje Opłaty TEST ${nazwaWersji(kod)} (versionCode $kod), wariant github"))
         assertTrue(tekst, tekst.contains("INFO start aplikacja uruchomiona"))
         assertTrue(tekst, tekst.contains("INFO ekran ustawienia"))
     }
