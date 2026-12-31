@@ -141,7 +141,14 @@ Nową kategorię można dodać przy tworzeniu stałej opłaty. Wybiera się wted
 
 **Przykład:** okres 25.11–25.01 (62 dni), 310 kWh, nowa cena od 1.01. Do końca roku jest 37 dni, więc 310 × 37 / 62 = 185 kWh po starej cenie i 125 kWh po nowej. Opłaty stałe: grudzień po starej stawce, styczeń po nowej.
 
-**Sprawdzenie:** na 24 prawdziwych fakturach z lat 2015–2026 wynik różni się o najwyżej 10 groszy w 21 przypadkach, w tym we wszystkich od 2024 roku. Trzy wyjątki to wymiana licznika, zmiana stawki stałej w środku miesiąca i okres zaczynający się drugiego dnia miesiąca. Dlatego różnica nigdy nie blokuje zapisu.
+**Sprawdzenie:** na 29 prawdziwych fakturach z lat 2014–2026 wynik różni się o najwyżej 10 groszy w 24 przypadkach, w tym we wszystkich od 2024 roku. Pięć wyjątków (różnice od 0,24 zł do 6,57 zł):
+
+- opłaty stałe naliczone za niepełne miesiące (2 faktury),
+- opłata stała po starej stawce mimo zmiany w okresie (1),
+- okres zaczynający się drugiego dnia miesiąca (1),
+- wymiana licznika w trakcie okresu (1).
+
+Dlatego różnica nigdy nie blokuje zapisu. Test sprawdza sposób podziału, a nie same ceny: stawki pochodzą z tych samych faktur. Po podwyżce aplikacja policzy dobrze dopiero po wpisaniu nowych cen.
 
 ### 7.2 Woda ze stawek
 `zimna × (woda + ścieki) + ciepła × (woda + ścieki + podgrzanie)`, ceny z dnia końca okresu.
@@ -216,7 +223,7 @@ Pismo: IBM Plex Sans, liczby IBM Plex Mono, dołączone do aplikacji. Narożniki
 
 **Automatyczne:** podział okresu i VAT, miesiące opłat stałych, skąd zmiana, zaokrąglenia, powstawanie rachunków bez duplikatów, przełom roku i luty, migracje bazy, kopia i odtworzenie w obie strony, uszkodzona kopia, ViewModele oraz główna ścieżka: dodaj rachunek, sprawdź kwotę, zapłać.
 
-**Na prawdziwych danych, poza repozytorium:** sumy lat jak w arkuszu, 24 faktury za prąd jak w punkcie 7.1.
+**Na prawdziwych danych, poza repozytorium:** sumy lat jak w arkuszu, 29 faktur za prąd z wynikiem jak w punkcie 7.1.
 
 **Ręcznie na tablecie przed wydaniem:** lista z punktu 7 zasad.
 
