@@ -1,0 +1,3 @@
+Próba aktualizacji: zmienił się tylko numer wersji.
+
+Aplikacja działa tak samo jak 0.001. Rachunków jeszcze nie można dodawać.
