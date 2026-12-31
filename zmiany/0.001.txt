@@ -1,0 +1,8 @@
+Pierwsza wersja: sam szkielet aplikacji.
+
+- wygląd dzienny i nocny
+- logi, które można skopiować albo wysłać plikiem
+- ekran pomocy po awarii
+- aktualizacje z GitHuba, sprawdzane przed instalacją
+
+Rachunków jeszcze nie można dodawać.

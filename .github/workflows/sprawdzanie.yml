@@ -1,0 +1,36 @@
+name: Sprawdzanie
+
+# Pełne budowanie, testy i lint. Tylko ręcznie: nie uruchamia się po pushu ani według harmonogramu.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sprawdzanie
+  cancel-in-progress: true
+
+jobs:
+  sprawdz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
+      - name: Testy narzędzi
+        run: python3 -m unittest -v test_latest_json
+        working-directory: narzedzia
+      - name: Testy, lint i budowanie
+        run: ./gradlew --no-daemon testDebugUnitTest lintRelease assembleDebug assembleRelease
+      - name: Raporty po błędzie
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: raporty
+          path: app/build/reports/
+          retention-days: 1

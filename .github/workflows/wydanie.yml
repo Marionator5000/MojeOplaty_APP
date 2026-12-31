@@ -1,0 +1,105 @@
+name: Wydanie
+
+# Tylko ręcznie i tylko za zgodą właściciela na konkretny numer. Push, scalenie ani tag niczego nie uruchamiają.
+# Dodatkowo środowisko "Moje Opłaty_wydanie" czeka na zatwierdzenie w GitHubie.
+on:
+  workflow_dispatch:
+    inputs:
+      numer:
+        description: "Zaakceptowany numer, np. 0.001"
+        required: true
+        type: string
+      commit:
+        description: "Pełny identyfikator zaakceptowanego kodu (40 znaków)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wydanie
+  cancel-in-progress: false
+
+jobs:
+  wydaj:
+    runs-on: ubuntu-24.04
+    environment: "Moje Opłaty_wydanie"
+    timeout-minutes: 20
+    env:
+      NUMER: ${{ inputs.numer }}
+      KOD: ${{ inputs.commit }}
+      ODCISK: 8ba5cc314ce1d619d8178a0200240df77fc3d3681ca6d1db3b4b1cb99b2274f5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ inputs.commit }}
+          persist-credentials: false
+
+      - name: Sprawdź zgodność numeru i kodu
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          blad() { echo "::error::$1"; exit 1; }
+          [[ "$KOD" =~ ^[0-9a-f]{40}$ ]] || blad "Podaj pełny identyfikator kodu."
+          [ "$(git rev-parse HEAD)" = "$KOD" ] || blad "Pobrano inny kod niż zaakceptowany."
+          n=$(sed -n 's/^N=//p' version.properties)
+          [[ "$n" =~ ^[1-9][0-9]*$ ]] || blad "Zły numer w version.properties."
+          wersja=$(printf '%d.%03d' $((n / 1000)) $((n % 1000)))
+          [ "$wersja" = "$NUMER" ] || blad "Zaakceptowano $NUMER, a w kodzie jest $wersja."
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$NUMER" >/dev/null 2>&1; then blad "Wydanie $NUMER już istnieje."; fi
+          [ -s "zmiany/$NUMER.txt" ] || blad "Brak opisu zmian w zmiany/$NUMER.txt."
+          echo "N=$n" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: 21
+      # Wydanie nie korzysta z pamięci podręcznej zapisanej przez inne uruchomienia.
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
+        with:
+          cache-disabled: true
+
+      # Testy i lint działają bez dostępu do klucza.
+      - name: Testy i lint
+        run: |
+          (cd narzedzia && python3 -m unittest test_latest_json)
+          ./gradlew --no-daemon testDebugUnitTest lintRelease
+
+      - name: Zbuduj i podpisz
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          export KEYSTORE_PLIK="$RUNNER_TEMP/klucz.p12"
+          trap 'rm -f "$KEYSTORE_PLIK"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_PLIK"
+          ./gradlew --no-daemon --no-configuration-cache --no-build-cache assembleRelease
+
+      - name: Sprawdź plik i przygotuj wydanie
+        run: |
+          set -euo pipefail
+          blad() { echo "::error::$1"; exit 1; }
+          narzedzia_sdk=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          mkdir wydanie
+          apk="wydanie/moje-oplaty-$NUMER.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$apk"
+          podpis=$("$narzedzia_sdk/apksigner" verify --print-certs "$apk")
+          [ "$(grep -c 'certificate SHA-256 digest' <<< "$podpis")" = 1 ] || blad "Plik ma inną liczbę podpisów niż jeden."
+          grep -q "certificate SHA-256 digest: $ODCISK" <<< "$podpis" || blad "Plik jest podpisany innym kluczem."
+          opis=$("$narzedzia_sdk/aapt2" dump badging "$apk")
+          grep -q "package: name='io.github.marionator5000.rachunki' versionCode='$N' versionName='$NUMER'" <<< "$opis" || blad "Zła nazwa pakietu albo numer."
+          if grep -q application-debuggable <<< "$opis"; then blad "To plik testowy."; fi
+          python3 narzedzia/latest_json.py "$apk" "$N" "zmiany/$NUMER.txt" wydanie/latest.json
+          cp app/build/outputs/mapping/release/mapping.txt "wydanie/mapping-$NUMER.txt"
+          { echo "SHA-256 pliku: \`$(sha256sum "$apk" | cut -d' ' -f1)\`"; cat wydanie/latest.json; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Opublikuj
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$NUMER" wydanie/* --repo "$GITHUB_REPOSITORY" --target "$KOD" \
+            --title "Moje Opłaty $NUMER" --notes-file "zmiany/$NUMER.txt" --latest
