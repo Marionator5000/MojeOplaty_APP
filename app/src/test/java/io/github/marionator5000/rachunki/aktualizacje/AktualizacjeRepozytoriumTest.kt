@@ -1,6 +1,6 @@
 package io.github.marionator5000.rachunki.aktualizacje
 
-import io.github.marionator5000.rachunki.logi.Dziennik
+import io.github.marionator5000.rachunki.logi.DziennikDoTestow
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -50,14 +50,9 @@ class AktualizacjeRepozytoriumTest {
         override suspend fun zainstaluj(apk: File) { pliki += apk }
     }
 
-    private object Cisza : Dziennik {
-        override fun info(modul: String, tresc: String) = Unit
-        override fun ostrzez(modul: String, tresc: String, blad: Throwable?) = Unit
-        override fun blad(modul: String, tresc: String, blad: Throwable?) = Unit
-    }
-
     private val pamiec = Pamiec()
     private val montaz = Montaz()
+    private val dziennik = DziennikDoTestow()
     private var weryfikacja: WynikWeryfikacji = WynikWeryfikacji.Dobry
     private val teraz = 1_800_000_000_000L
 
@@ -65,7 +60,7 @@ class AktualizacjeRepozytoriumTest {
         "url":"https://github.com/Marionator5000/MojeOplaty_APP/releases/download/v${nazwaWersji(kod)}/a.apk","zmiany":"opis"}"""
 
     private fun TestScope.repo(siec: Siec, wlaczone: Boolean = true) = AktualizacjeRepozytorium(
-        siec, pamiec, montaz, { _, _ -> weryfikacja }, folder.root, 1, Cisza, wlaczone, StandardTestDispatcher(testScheduler),
+        siec, pamiec, montaz, { _, _ -> weryfikacja }, folder.root, 1, dziennik, wlaczone, StandardTestDispatcher(testScheduler),
     ) { teraz }
 
     @Test fun `nowsza wersja jest dostępna`() = runTest {
@@ -161,6 +156,7 @@ class AktualizacjeRepozytoriumTest {
         r.pobierzIZainstaluj()
         assertTrue(r.stan.value is StanAktualizacji.BrakZgody)
         assertEquals(0, siec.pobran)
+        assertEquals("aktualizacja brak zgody na instalowanie 0.002", dziennik.wpisy.last())
         montaz.zgoda = true
         r.pobierzIZainstaluj()
         assertEquals(1, montaz.pliki.size)

@@ -20,6 +20,7 @@ import io.github.marionator5000.rachunki.aktualizacje.PasekAktualizacji
 import io.github.marionator5000.rachunki.aktualizacje.StanAktualizacji
 import io.github.marionator5000.rachunki.aktualizacje.Wydanie
 import io.github.marionator5000.rachunki.aktualizacje.nazwaWersji
+import io.github.marionator5000.rachunki.logi.PlikiLogow
 import io.github.marionator5000.rachunki.wyglad.MojeOplatyMotyw
 import io.github.marionator5000.rachunki.wyglad.Motyw
 import org.junit.After
@@ -31,6 +32,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
 class AplikacjaTest {
@@ -108,6 +110,19 @@ class AplikacjaTest {
         assertTrue(tekst, tekst.startsWith("Moje Opłaty TEST ${nazwaWersji(kod)} (versionCode $kod), wariant github"))
         assertTrue(tekst, tekst.contains("INFO start aplikacja uruchomiona"))
         assertTrue(tekst, tekst.contains("INFO ekran ustawienia"))
+    }
+
+    @Test fun `obrót nie udaje przejścia na inny ekran`() {
+        uruchom()
+        czekajNa("Nie ma jeszcze danych")
+        zakladka("Ustawienia").performClick()
+        czekajNa("Wygląd")
+        repeat(2) { scena.recreate(); czekajNa("Wygląd") }
+        zakladka("Rok").performClick()
+        czekajNa("Nie ma jeszcze danych za rok")
+        app.logi.dziennik.poczekaj()
+        val ekrany = Regex("INFO ekran (\\w+)").findAll(PlikiLogow(File(app.filesDir, "logi")).wczytaj()).map { it.groupValues[1] }.toList()
+        assertEquals(listOf("platnosci", "ustawienia", "rok"), ekrany)
     }
 
     @Test fun `build testowy mówi, dlaczego się nie aktualizuje`() {

@@ -25,6 +25,7 @@ import io.github.marionator5000.rachunki.kopia.Wczytywanie
 import io.github.marionator5000.rachunki.kopia.WczytywanieViewModel
 import io.github.marionator5000.rachunki.logi.Dziennik
 import io.github.marionator5000.rachunki.logi.Logi
+import io.github.marionator5000.rachunki.nawigacja.Ekran
 import io.github.marionator5000.rachunki.ustawienia.UstawieniaRepozytorium
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -99,6 +100,14 @@ class Kontener(private val context: Context, val logi: Logi) {
         dziennik = dziennik,
         wlaczone = BuildConfig.AKTUALIZACJE,
     )
+
+    private var ostatniEkran: Ekran? = null
+
+    /** Obrót tworzy ekran od nowa, ale nie jest przejściem, więc nie dostaje drugiego wpisu. */
+    fun zapiszEkran(ekran: Ekran) {
+        if (ekran != ostatniEkran) dziennik.info("ekran", ekran.nazwaWLogu)
+        ostatniEkran = ekran
+    }
 
     fun poStarcie() {
         zakres.launch {

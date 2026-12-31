@@ -99,6 +99,7 @@ class AktualizacjeRepozytorium(
     suspend fun pobierzIZainstaluj() = jednoNaraz {
         val wydanie = doPobrania(_stan.value) ?: return@jednoNaraz
         if (!instalator.maZgode()) {
+            dziennik.info(MODUL, "brak zgody na instalowanie ${wydanie.versionName}")
             _stan.value = StanAktualizacji.BrakZgody(wydanie)
             return@jednoNaraz
         }

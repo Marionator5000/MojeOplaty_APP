@@ -52,7 +52,7 @@ fun Aplikacja(kontener: Kontener) {
     val stos = rememberNavBackStack(ZapisEkranow, Ekran.Platnosci)
     val aktualizacja by kontener.aktualizacje.stan.collectAsStateWithLifecycle()
     val obecny = stos.last()
-    LaunchedEffect(obecny) { kontener.dziennik.info("ekran", (obecny as Ekran).nazwaWLogu) }
+    LaunchedEffect(obecny) { kontener.zapiszEkran(obecny as Ekran) }
     val zalegla by kontener.kopiaZalegla.collectAsStateWithLifecycle()
     val dane by kontener.stanDanych.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize().background(LocalKolory.current.tlo).safeDrawingPadding()) {
