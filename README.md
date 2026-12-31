@@ -10,6 +10,7 @@ Aplikacja na tablet z Androidem do pilnowania domowych opłat. Pokazuje terminy,
 - Projekt wersji 1: [projekt/2026-12-31-projekt-wersja-1.md](projekt/2026-12-31-projekt-wersja-1.md)
 - Plan wersji 0.001 i 0.002: [projekt/plany/2026-12-31-wersja-0.001.md](projekt/plany/2026-12-31-wersja-0.001.md)
 - Plan wersji 0.003: [projekt/plany/2026-12-31-wersja-0.003.md](projekt/plany/2026-12-31-wersja-0.003.md)
+- Plan wersji 0.004: [projekt/plany/2026-12-31-wersja-0.004.md](projekt/plany/2026-12-31-wersja-0.004.md)
 
 ## Uruchomienie
 
