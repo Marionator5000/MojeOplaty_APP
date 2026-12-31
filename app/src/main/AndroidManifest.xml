@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Sprawdzanie i pobieranie aktualizacji z GitHuba. -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -36,5 +37,13 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/udostepniane" />
         </provider>
+
+        <!-- Biblioteka Google dokłada składniki dawnego logowania. Używamy tylko zgody na Dysk, więc ich nie ma. -->
+        <activity
+            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
+            tools:node="remove" />
+        <service
+            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
+            tools:node="remove" />
     </application>
 </manifest>

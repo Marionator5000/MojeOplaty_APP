@@ -99,6 +99,7 @@ dependencies {
     implementation(libs.navigation3.ui)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.play.services.auth)
     implementation(libs.room.runtime)
     ksp(libs.room.compiler)
 

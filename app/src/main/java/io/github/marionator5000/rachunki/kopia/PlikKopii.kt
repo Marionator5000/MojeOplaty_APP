@@ -7,7 +7,6 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.intOrNull
@@ -75,7 +74,7 @@ fun sha256(bajty: ByteArray): String =
     MessageDigest.getInstance("SHA-256").digest(bajty).joinToString("") { "%02x".format(it) }
 
 private fun zla(powod: PowodOdrzucenia) = WynikOdczytu.Zla(powod)
-private fun JsonObject.tekst(pole: String) = (get(pole) as? JsonPrimitive)?.contentOrNull
+
 private fun JsonObject.liczba(pole: String) = (get(pole) as? JsonPrimitive)?.intOrNull
 
 /** Parser schodzi w głąb rekurencyjnie, więc spreparowany plik mógłby przepełnić stos. */
