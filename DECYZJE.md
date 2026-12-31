@@ -18,6 +18,12 @@
 | 2026-12-31 | R8 usuwa i optymalizuje kod, ale nie zaciemnia nazw. `mapping.txt` jest przy wydaniu | Kod jest publiczny, więc mapowanie niczego nie ujawnia, a ślad błędu z tabletu od razu wskazuje klasę | Zaciemnianie i `mapping.txt` w prywatnym miejscu |
 | 2026-12-31 | Pobieranie przez `HttpURLConnection`, wykresy i sieć bez dodatkowych bibliotek | Dwa zapytania do GitHuba nie uzasadniają zależności | OkHttp, Ktor |
 | 2026-12-31 | Build testowy ma dopisek `.test` i wyłączone aktualizacje | Stoi obok wydania i nie miesza danych ani podpisów | Ten sam pakiet |
+| 2026-12-31 | Biblioteki `play-services-auth` i `kotlinx-serialization-json` | Zgoda Google na Dysk nie ma innej wspieranej drogi, a plik kopii ma pilnować typów | Własne okno logowania, ręczny zapis JSON |
+| 2026-12-31 | Room 3 z `AndroidSQLiteDriver` | Następca Room 2, bez dokładania własnego SQLite do APK | Room 2.8, `BundledSQLiteDriver` |
+| 2026-12-31 | Uprawnienia `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED` | Kopia w tle czeka na internet i przeżywa restart tabletu | Kopia tylko przy otwartej aplikacji |
+| 2026-12-31 | Zostaje 18 najnowszych kopii i po jednej z 12 wcześniejszych miesięcy | Błąd zauważony po kilku miesiącach nadal ma dobrą kopię | 30 najnowszych |
+| 2026-12-31 | Klucz testowy ma kopię na prywatnym Dysku właściciela i własnego klienta OAuth | Kopię na Dysku trzeba sprawdzić przed wydaniem | Próba dopiero w wydaniu |
+| 2026-12-31 | Powiadomienie o zaległej kopii dopiero w 0.005 | O zgodę na powiadomienia pytamy raz, razem z przypomnieniami | Zgoda już w 0.003 |
 
 ## Klucz podpisu
 
