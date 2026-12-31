@@ -102,6 +102,7 @@ dependencies {
     implementation(libs.play.services.auth)
     implementation(libs.room.runtime)
     ksp(libs.room.compiler)
+    implementation(libs.work.runtime)
 
     debugImplementation(libs.compose.ui.test.manifest)
 
@@ -110,6 +111,7 @@ dependencies {
     testImplementation(libs.org.json)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
+    testImplementation(libs.work.testing)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.compose.ui.test.junit4)
 }

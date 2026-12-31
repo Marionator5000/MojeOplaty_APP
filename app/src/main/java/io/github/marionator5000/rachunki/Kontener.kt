@@ -15,6 +15,11 @@ import io.github.marionator5000.rachunki.aktualizacje.Weryfikator
 import io.github.marionator5000.rachunki.dane.BazaOplat
 import io.github.marionator5000.rachunki.dane.DaneRepozytorium
 import io.github.marionator5000.rachunki.dane.StanDanych
+import io.github.marionator5000.rachunki.kopia.Dysk
+import io.github.marionator5000.rachunki.kopia.KlientDysku
+import io.github.marionator5000.rachunki.kopia.KopiaRepozytorium
+import io.github.marionator5000.rachunki.kopia.PlanWorkManager
+import io.github.marionator5000.rachunki.kopia.UslugiGoogle
 import io.github.marionator5000.rachunki.kopia.Wczytywanie
 import io.github.marionator5000.rachunki.kopia.WczytywanieViewModel
 import io.github.marionator5000.rachunki.logi.Dziennik
@@ -51,7 +56,7 @@ class Kontener(private val context: Context, val logi: Logi) {
     )
 
     private val baza = Room.databaseBuilder<BazaOplat>(context, "oplaty.db").setDriver(AndroidSQLiteDriver()).build()
-    val dane = DaneRepozytorium(baza) {}
+    val dane = DaneRepozytorium(baza) { zakres.launch { kopia.poZmianie() } }
     val stanDanych: StateFlow<StanDanych> = dane.podsumowanie
         .map { if (it.rachunkow == 0) StanDanych.Pusto else StanDanych.Sa(it) }
         .catch { e ->
@@ -67,6 +72,15 @@ class Kontener(private val context: Context, val logi: Logi) {
     fun otworzPlik(uri: String): InputStream = context.contentResolver.openInputStream(uri.toUri()) ?: throw IOException("dostawca nie oddał pliku")
 
     fun otworzDoZapisu(uri: String): OutputStream = context.contentResolver.openOutputStream(uri.toUri(), "wt") ?: throw IOException("dostawca nie oddał pliku")
+
+    val zgoda = UslugiGoogle(context)
+
+    // Build testowy należy do tego samego projektu Google, więc ma osobny folder i osobne nazwy plików.
+    private val dysk = Dysk(
+        zgoda, KlientDysku(), folder = "${context.getString(R.string.nazwa_aplikacji)} – kopie",
+        przedrostek = if (BuildConfig.DEBUG) "test-moje-oplaty" else "moje-oplaty",
+    )
+    val kopia: KopiaRepozytorium = KopiaRepozytorium(dane, dysk, ustawienia, PlanWorkManager(context), BuildConfig.VERSION_NAME, dziennik)
 
     val aktualizacje = AktualizacjeRepozytorium(
         pobieracz = HttpPobieracz(),
@@ -86,6 +100,7 @@ class Kontener(private val context: Context, val logi: Logi) {
             if (poprzednia != null && poprzednia != BuildConfig.VERSION_CODE) {
                 dziennik.info("aktualizacja", "zaktualizowano $poprzednia -> ${BuildConfig.VERSION_CODE}")
             }
+            kopia.poStarcie()
             aktualizacje.sprawdz(recznie = false)
         }
     }
