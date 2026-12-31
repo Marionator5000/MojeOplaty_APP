@@ -1,6 +1,6 @@
 # Moje Opłaty: projekt wersji 1
 
-Stan: **do zatwierdzenia przez właściciela**. Kod powstaje dopiero po zatwierdzeniu.
+Stan: **zatwierdzony przez właściciela 31.12.2026**. Zmiany zakresu wymagają nowej zgody.
 
 Wszystkie kwoty w tym dokumencie są zmyślone. Repozytorium jest publiczne, więc prawdziwe rachunki, kopie i plik z historią nigdy do niego nie trafiają.
 
