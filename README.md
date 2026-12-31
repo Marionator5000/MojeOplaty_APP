@@ -2,13 +2,14 @@
 
 Aplikacja na tablet z Androidem do pilnowania domowych opłat. Pokazuje terminy, rozkłada rachunki na pozycje i oddziela podwyżki cen od zużycia.
 
-**Stan:** w budowie. Wersja 0.001 to szkielet: wygląd, logi i aktualizacje. Wydania: https://github.com/Marionator5000/MojeOplaty_APP/releases
+**Stan:** w budowie. Wydana wersja 0.002 to szkielet: wygląd, logi i aktualizacje. Wydania: https://github.com/Marionator5000/MojeOplaty_APP/releases
 
 - Strona aplikacji: https://marionator5000.github.io/MojeOplaty_APP/
 - Polityka prywatności: https://marionator5000.github.io/MojeOplaty_APP/polityka-prywatnosci.html
 - Decyzje projektowe: [DECYZJE.md](DECYZJE.md)
 - Projekt wersji 1: [projekt/2026-12-31-projekt-wersja-1.md](projekt/2026-12-31-projekt-wersja-1.md)
-- Plan wersji 0.001: [projekt/plany/2026-12-31-wersja-0.001.md](projekt/plany/2026-12-31-wersja-0.001.md)
+- Plan wersji 0.001 i 0.002: [projekt/plany/2026-12-31-wersja-0.001.md](projekt/plany/2026-12-31-wersja-0.001.md)
+- Plan wersji 0.003: [projekt/plany/2026-12-31-wersja-0.003.md](projekt/plany/2026-12-31-wersja-0.003.md)
 
 ## Uruchomienie
 
