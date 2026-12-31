@@ -4,8 +4,13 @@ import android.app.Application
 import androidx.room3.Room
 import androidx.sqlite.driver.AndroidSQLiteDriver
 import androidx.test.core.app.ApplicationProvider
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -57,6 +62,14 @@ class DaneRepozytoriumTest {
             ),
         )
         assertEquals(Podsumowanie(4, mapOf(2024 to 13025L, 2025 to 700L)), repo.podsumowanie.first())
+    }
+
+    @Test fun `zmiana samej nazwy opłaty odświeża dane`() = runBlocking {
+        repo.podmien(PRZYKLAD)
+        val nazwy = async(Dispatchers.Default) { repo.dane.map { d -> d.oplaty.map { it.nazwa } }.first { "Światło" in it } }
+        delay(100)
+        repo.podmien(PRZYKLAD.copy(oplaty = PRZYKLAD.oplaty.map { if (it.id == 1L) it.copy(nazwa = "Światło") else it }))
+        assertEquals("Światło", withTimeout(5_000) { nazwy.await() }.first())
     }
 
     @Test fun `nazwy opłat i kategorii są niepowtarzalne`() = runBlocking {

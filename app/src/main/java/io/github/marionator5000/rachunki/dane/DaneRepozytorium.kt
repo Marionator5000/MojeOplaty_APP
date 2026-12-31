@@ -27,6 +27,10 @@ class DaneRepozytorium(private val baza: BazaOplat, private val poZmianie: () ->
         Podsumowanie(lata.sumOf { it.rachunkow }, lata.associate { it.rok to it.suma })
     }
 
+    /** Całość po każdej zmianie w dowolnej tabeli. */
+    val dane: Flow<Dane> = baza.invalidationTracker
+        .createFlow("kategoria", "oplata", "kwota_oplaty", "rachunek", "zuzycie", "odczyt_wody", "pozycja").map { wszystko() }
+
     /** Jedna transakcja, żeby kopia nie złapała zmiany w połowie. */
     suspend fun wszystko(): Dane = baza.withReadTransaction {
         Dane(dao.kategorie(), dao.oplaty(), dao.kwotyOplat(), dao.rachunki(), dao.zuzycia(), dao.odczytyWody(), dao.pozycje())
