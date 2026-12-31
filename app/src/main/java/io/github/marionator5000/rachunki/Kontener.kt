@@ -18,6 +18,7 @@ import io.github.marionator5000.rachunki.dane.StanDanych
 import io.github.marionator5000.rachunki.kopia.Dysk
 import io.github.marionator5000.rachunki.kopia.KlientDysku
 import io.github.marionator5000.rachunki.kopia.KopiaRepozytorium
+import io.github.marionator5000.rachunki.kopia.KopiaViewModel
 import io.github.marionator5000.rachunki.kopia.PlanWorkManager
 import io.github.marionator5000.rachunki.kopia.UslugiGoogle
 import io.github.marionator5000.rachunki.kopia.Wczytywanie
@@ -73,7 +74,7 @@ class Kontener(private val context: Context, val logi: Logi) {
 
     fun otworzDoZapisu(uri: String): OutputStream = context.contentResolver.openOutputStream(uri.toUri(), "wt") ?: throw IOException("dostawca nie oddał pliku")
 
-    val zgoda = UslugiGoogle(context)
+    private val zgoda = UslugiGoogle(context)
 
     // Build testowy należy do tego samego projektu Google, więc ma osobny folder i osobne nazwy plików.
     private val dysk = Dysk(
@@ -81,6 +82,12 @@ class Kontener(private val context: Context, val logi: Logi) {
         przedrostek = if (BuildConfig.DEBUG) "test-moje-oplaty" else "moje-oplaty",
     )
     val kopia: KopiaRepozytorium = KopiaRepozytorium(dane, dysk, ustawienia, PlanWorkManager(context), BuildConfig.VERSION_NAME, dziennik)
+
+    /** Liczone od nowa przy każdym powrocie do aplikacji, bo zależy od upływu czasu. */
+    val kopiaZalegla: StateFlow<Boolean> = ustawienia.zapis.map { it.zalegla(System.currentTimeMillis()) }
+        .stateIn(zakres, SharingStarted.WhileSubscribed(5_000), false)
+
+    fun kopiaViewModel() = KopiaViewModel(kopia, zgoda, ustawienia.zapis, zakres, dziennik)
 
     val aktualizacje = AktualizacjeRepozytorium(
         pobieracz = HttpPobieracz(),

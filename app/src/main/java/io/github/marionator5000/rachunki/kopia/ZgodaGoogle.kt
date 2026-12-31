@@ -33,6 +33,9 @@ interface ZgodaGoogle {
     /** Nigdy nie pokazuje okna. Gdy zgoda jest już udzielona, działa też w tle. */
     suspend fun token(): WynikZgody
 
+    /** Wynik okna zgody. Rezygnacja użytkownika to [WynikZgody.Niedostepna]. */
+    fun poOknie(dane: Intent?): WynikZgody
+
     /** Google trzyma token w pamięci podręcznej, więc odrzucony trzeba z niej usunąć. */
     suspend fun uniewaznij(token: String)
 }
@@ -52,8 +55,7 @@ class UslugiGoogle(context: Context) : ZgodaGoogle {
         runCatching { klient.clearToken(ClearTokenRequest.builder().setToken(token).build()).poczekaj() }
     }
 
-    /** Wynik okna zgody. Rezygnacja użytkownika też przychodzi jako ApiException. */
-    fun poOknie(dane: Intent?): WynikZgody = try {
+    override fun poOknie(dane: Intent?): WynikZgody = try {
         ocen(klient.getAuthorizationResultFromIntent(dane))
     } catch (e: ApiException) {
         WynikZgody.Niedostepna("ApiException ${e.statusCode}")

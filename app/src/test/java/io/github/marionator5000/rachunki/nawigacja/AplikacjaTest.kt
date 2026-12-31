@@ -76,7 +76,7 @@ class AplikacjaTest {
         czekajNa("Nie ma jeszcze czego analizować")
     }
 
-    @Test @Config(qualifiers = "w800dp-h1280dp-port-xhdpi", fontScale = 2f)
+    @Test @Config(qualifiers = "pl-rPL-w800dp-h1280dp-port-xhdpi", fontScale = 2f)
     fun `przy największej czcionce da się dojść do logów`() {
         uruchom()
         czekajNa("Nie ma jeszcze danych")

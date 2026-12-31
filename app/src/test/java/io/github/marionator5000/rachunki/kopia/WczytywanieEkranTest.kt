@@ -132,7 +132,7 @@ class WczytywanieEkranTest {
         assertEquals(1, Regex("INFO ekran wczytajplik").findAll(log).count())
     }
 
-    @Test @Config(qualifiers = "w800dp-h1280dp-port-xhdpi", fontScale = 2f)
+    @Test @Config(qualifiers = "pl-rPL-w800dp-h1280dp-port-xhdpi", fontScale = 2f)
     fun `przy największej czcionce da się potwierdzić`() {
         wskaz("Wczytaj plik", startowy)
         ekran.waitUntil(5_000) { ekran.onAllNodes(hasText("Wczytaj te dane")).fetchSemanticsNodes().isNotEmpty() }

@@ -44,6 +44,7 @@ import io.github.marionator5000.rachunki.logi.LogiEkran
 import io.github.marionator5000.rachunki.pusty.PustyEkran
 import io.github.marionator5000.rachunki.ustawienia.UstawieniaEkran
 import io.github.marionator5000.rachunki.wyglad.LocalKolory
+import io.github.marionator5000.rachunki.wyglad.Pasek
 import io.github.marionator5000.rachunki.wyglad.Pismo
 
 @Composable
@@ -52,10 +53,14 @@ fun Aplikacja(kontener: Kontener) {
     val aktualizacja by kontener.aktualizacje.stan.collectAsStateWithLifecycle()
     val obecny = stos.last()
     LaunchedEffect(obecny) { kontener.dziennik.info("ekran", (obecny as Ekran).nazwaWLogu) }
+    val zalegla by kontener.kopiaZalegla.collectAsStateWithLifecycle()
     val dane by kontener.stanDanych.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize().background(LocalKolory.current.tlo).safeDrawingPadding()) {
         PasekZakladek(Zakladka.entries.last { z -> stos.any { it == z.ekran } }) { stos.przejdzDo(it) }
-        if (Ekran.Ustawienia !in stos) PasekAktualizacji(aktualizacja) { stos.przejdzDo(Ekran.Ustawienia) }
+        if (Ekran.Ustawienia !in stos) {
+            if (zalegla) Pasek(stringResource(R.string.kopia_zalegla)) { stos.przejdzDo(Ekran.Ustawienia) }
+            PasekAktualizacji(aktualizacja) { stos.przejdzDo(Ekran.Ustawienia) }
+        }
         NavDisplay(
             backStack = stos,
             modifier = Modifier.weight(1f),
@@ -67,9 +72,15 @@ fun Aplikacja(kontener: Kontener) {
                 entry<Ekran.Analiza> { PustyEkran(R.string.pusto_analiza_tytul, R.string.pusto_analiza) }
                 entry<Ekran.Oplaty> { PustyEkran(R.string.pusto_oplaty_tytul, R.string.pusto_oplaty) }
                 entry<Ekran.Ustawienia> {
-                    UstawieniaEkran(kontener, otworzLogi = { stos.otworz(Ekran.Logi) }, wczytajPlik = { stos.otworz(Ekran.WczytajPlik(it)) })
+                    UstawieniaEkran(
+                        kontener, otworzLogi = { stos.otworz(Ekran.Logi) },
+                        wczytajPlik = { stos.otworz(Ekran.WczytajPlik(it)) }, wczytajKopie = { stos.otworz(Ekran.WczytajKopie(it)) },
+                    )
                 }
                 entry<Ekran.Logi> { LogiEkran(kontener.logi, wroc = { stos.zamknij(Ekran.Logi) }) }
+                entry<Ekran.WczytajKopie> { ekran ->
+                    WczytywanieEkran(viewModel { kontener.wczytywanieViewModel { kontener.kopia.pobierz(ekran.id) } }, wroc = { stos.zamknij(ekran) })
+                }
                 entry<Ekran.WczytajPlik> { ekran ->
                     WczytywanieEkran(viewModel { kontener.wczytywanieViewModel { kontener.otworzPlik(ekran.uri) } }, wroc = { stos.zamknij(ekran) })
                 }

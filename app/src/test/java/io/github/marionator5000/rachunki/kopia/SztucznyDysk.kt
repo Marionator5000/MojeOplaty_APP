@@ -1,5 +1,6 @@
 package io.github.marionator5000.rachunki.kopia
 
+import android.content.Intent
 import com.sun.net.httpserver.HttpExchange
 import com.sun.net.httpserver.HttpServer
 import kotlinx.serialization.json.Json
@@ -119,5 +120,7 @@ class SztucznaZgoda(private val dysk: SztucznyDysk?) : ZgodaGoogle {
     val uniewaznione = mutableListOf<String>()
     var wydawany: String? = null
     override suspend fun token(): WynikZgody { tokenow++; return wynik ?: WynikZgody.Token(wydawany ?: dysk!!.token) }
+    var poOknie: WynikZgody = WynikZgody.Niedostepna("ApiException 16")
+    override fun poOknie(dane: Intent?) = poOknie
     override suspend fun uniewaznij(token: String) { uniewaznione += token; wydawany = null }
 }

@@ -17,18 +17,21 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import io.github.marionator5000.rachunki.R
 
 private val Rog = RoundedCornerShape(4.dp)
 private val WysokoscDotyku = 48.dp
@@ -110,4 +113,18 @@ fun Komunikat(tytul: String, tekst: String?, modifier: Modifier = Modifier, ostr
         Text(if (ostrzezenie) "! $tytul" else tytul, color = kolor, style = Pismo.naglowek)
         if (tekst != null) Text(tekst, color = k.tekst, style = Pismo.tekst)
     }
+}
+
+/** Krótka wiadomość nad ekranem, widoczna na każdej zakładce. */
+@Composable
+fun Pasek(tekst: String, pokaz: () -> Unit) {
+    val k = LocalKolory.current
+    Row(
+        Modifier.fillMaxWidth().background(k.panel).padding(horizontal = 20.dp, vertical = 8.dp),
+        Arrangement.spacedBy(16.dp), Alignment.CenterVertically,
+    ) {
+        Tekst(tekst, Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite })
+        PrzyciskZwykly(stringResource(R.string.pokaz), akcja = pokaz)
+    }
+    HorizontalDivider(color = k.linia)
 }
