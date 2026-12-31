@@ -55,24 +55,38 @@ fun Aplikacja(kontener: Kontener) {
         NavDisplay(
             backStack = stos,
             modifier = Modifier.weight(1f),
-            onBack = { stos.removeLastOrNull() },
+            onBack = { stos.wstecz() },
             entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator(), rememberViewModelStoreNavEntryDecorator()),
             entryProvider = entryProvider {
                 entry<Ekran.Platnosci> { PustyEkran(R.string.pusto_platnosci_tytul, R.string.pusto_platnosci) }
                 entry<Ekran.Rok> { PustyEkran(R.string.pusto_rok_tytul, R.string.pusto_rok) }
                 entry<Ekran.Analiza> { PustyEkran(R.string.pusto_analiza_tytul, R.string.pusto_analiza) }
                 entry<Ekran.Oplaty> { PustyEkran(R.string.pusto_oplaty_tytul, R.string.pusto_oplaty) }
-                entry<Ekran.Ustawienia> { UstawieniaEkran(kontener, otworzLogi = { stos.add(Ekran.Logi) }) }
-                entry<Ekran.Logi> { LogiEkran(kontener.logi, wroc = { stos.removeLastOrNull() }) }
+                entry<Ekran.Ustawienia> { UstawieniaEkran(kontener, otworzLogi = { stos.otworz(Ekran.Logi) }) }
+                entry<Ekran.Logi> { LogiEkran(kontener.logi, wroc = { stos.zamknij(Ekran.Logi) }) }
             },
         )
     }
 }
 
 /** Zakładka zawsze leży tuż nad Płatnościami, więc „wstecz” wraca na start, a potem wychodzi z aplikacji. */
-private fun MutableList<NavKey>.przejdzDo(ekran: Ekran) {
+internal fun MutableList<NavKey>.przejdzDo(ekran: Ekran) {
     while (size > 1) removeAt(lastIndex)
     if (ekran != Ekran.Platnosci) add(ekran)
+}
+
+// Podczas animacji stary ekran jeszcze przyjmuje dotknięcia, więc każda zmiana sprawdza, co jest na wierzchu.
+
+internal fun MutableList<NavKey>.otworz(ekran: Ekran) {
+    if (last() != ekran) add(ekran)
+}
+
+internal fun MutableList<NavKey>.zamknij(ekran: Ekran) {
+    if (last() == ekran) wstecz()
+}
+
+internal fun MutableList<NavKey>.wstecz() {
+    if (size > 1) removeAt(lastIndex)
 }
 
 @Composable
