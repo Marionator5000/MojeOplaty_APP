@@ -19,6 +19,7 @@ import io.github.marionator5000.rachunki.dane.PRZYKLAD
 import io.github.marionator5000.rachunki.dane.rachunek
 import kotlinx.coroutines.runBlocking
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -58,7 +59,8 @@ class RachunekEkranTest {
         rozwin("Media")
         dotknij("Internet, styczeń 2025, 50,50\u00A0zł")
         czekaj("Internet, styczeń 2025")
-        widac("termin 10.01.2025", "Ten rachunek ma tylko kwotę")
+        widac("termin 10.01.2025")
+        for (t in listOf("Z czego się składa", "Skąd zmiana")) assertEquals("stała opłata nigdy nie ma pozycji", 0, ekran.onAllNodes(hasText(t)).fetchSemanticsNodes().size)
         ekran.onNodeWithText("‹ grudzień 2024").performScrollTo().performClick()
         czekaj("Internet, grudzień 2024")
         ekran.onNodeWithText("Wróć").performScrollTo().performClick()

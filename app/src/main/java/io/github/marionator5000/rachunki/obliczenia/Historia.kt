@@ -34,7 +34,7 @@ enum class RodzajOplaty { PRAD, WODA, Z_POZYCJAMI, ZWYKLA }
 
 /** [netto] i [vat] (stawka i kwota) dotyczą pozycji, a nie zapłaconej kwoty. [zuzycie] w tysięcznych jednostki opłaty. */
 data class Szczegoly(
-    val oplata: Oplata, val rachunek: Rachunek, val zuzycie: Long?, val okres: Zuzycie?, val odczyt: OdczytWody?,
+    val oplata: Oplata, val rodzaj: RodzajOplaty, val rachunek: Rachunek, val zuzycie: Long?, val okres: Zuzycie?, val odczyt: OdczytWody?,
     val sprzedRoku: Rachunek?, val przyczyny: List<SkladnikZmiany>?,
     val pozycje: List<Pozycja>, val netto: Long, val vat: List<Pair<Int, Long>>, val rozliczenie: Rozliczenie?,
     val poprzedni: Rachunek?, val nastepny: Rachunek?,
@@ -105,7 +105,7 @@ class Historia(val dane: Dane) {
         val przed = wszystkie.find { it.miesiac == rokTemu }
         val p = pozycje(r.id)
         return Szczegoly(
-            dane.oplaty.first { it.id == r.oplata }, r, ilosc(r.id), zuzycie(r.id), odczyt(r.id), przed, przed?.let { przyczyny(listOf(it), listOf(r)) },
+            dane.oplaty.first { it.id == r.oplata }, rodzaj(r.oplata), r, ilosc(r.id), zuzycie(r.id), odczyt(r.id), przed, przed?.let { przyczyny(listOf(it), listOf(r)) },
             p, p.sumOf { it.wartosc }, p.filter { it.vat != null }.groupBy { it.vat!! }.toSortedMap().map { (stawka, x) -> stawka to brutto(x) - x.sumOf { it.wartosc } },
             rozliczenie(r), wszystkie.getOrNull(nr - 1), wszystkie.getOrNull(nr + 1),
         )

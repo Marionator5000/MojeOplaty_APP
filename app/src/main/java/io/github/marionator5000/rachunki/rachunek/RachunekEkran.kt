@@ -28,6 +28,7 @@ import io.github.marionator5000.rachunki.dane.Pozycja
 import io.github.marionator5000.rachunki.dane.Rachunek
 import io.github.marionator5000.rachunki.dane.SposobLiczenia
 import io.github.marionator5000.rachunki.dane.Zrodlo
+import io.github.marionator5000.rachunki.obliczenia.RodzajOplaty
 import io.github.marionator5000.rachunki.obliczenia.Szczegoly
 import io.github.marionator5000.rachunki.obliczenia.brutto
 import io.github.marionator5000.rachunki.pusty.PustyEkran
@@ -88,13 +89,15 @@ private fun Jest(s: Szczegoly, wroc: () -> Unit, otworz: (Rachunek) -> Unit) = C
             for (rzad in if (szeroko) listOf(liczby) else liczby.chunked(2)) {
                 Row(horizontalArrangement = odstep) { for ((tytul, wartosc, opis) in rzad) LiczbaWPanelu(tytul, wartosc, Modifier.weight(1f), opis) }
             }
-            if (szeroko) {
+            // Czynsz albo abonament nigdy nie ma pozycji, więc nie ma czego tłumaczyć.
+            val zPozycjami = s.rodzaj != RodzajOplaty.ZWYKLA
+            if (szeroko && zPozycjami) {
                 Row(horizontalArrangement = odstep) {
                     Pozycje(s, Modifier.weight(1f))
                     Column(Modifier.weight(1f), odstep) { Obok(s, wroc, otworz) }
                 }
             } else {
-                Pozycje(s, Modifier)
+                if (zPozycjami) Pozycje(s, Modifier)
                 Obok(s, wroc, otworz)
             }
         }
@@ -195,7 +198,7 @@ private fun Suma(nazwa: String, wartosc: String, gruby: Boolean = false) = Row(
 
 @Composable
 private fun Obok(s: Szczegoly, wroc: () -> Unit, otworz: (Rachunek) -> Unit) {
-    Panel(stringResource(R.string.skad_zmiana), opis = stringResource(R.string.skad_zmiana_rachunek)) {
+    if (s.rodzaj != RodzajOplaty.ZWYKLA) Panel(stringResource(R.string.skad_zmiana), opis = stringResource(R.string.skad_zmiana_rachunek)) {
         when {
             s.przyczyny != null -> KaskadaPrzyczyn(s.przyczyny, s.oplata.jednostka)
             s.sprzedRoku == null -> Tekst(stringResource(R.string.rachunek_brak_sprzed_roku), przygaszony = true)
