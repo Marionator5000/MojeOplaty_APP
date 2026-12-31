@@ -19,6 +19,9 @@ sealed interface Ekran : NavKey {
     @Serializable data class WczytajPlik(val uri: String) : Ekran
     @Serializable data class WczytajKopie(val id: String) : Ekran
 
+    /** Z tabeli wiadomo tylko, która opłata i miesiąc. [id] wskazuje rachunek, gdy jest ich w miesiącu kilka. */
+    @Serializable data class Rachunek(val oplata: Long, val miesiac: String, val id: Long? = null) : Ekran
+
     /**
      * Bez parametrów, bo adres pliku zawiera jego nazwę. Nie `simpleName`: po R8 daje ono „Ekran$Rok”,
      * bo znika informacja o klasach zagnieżdżonych.
@@ -41,6 +44,7 @@ val ZapisEkranow = SavedStateConfiguration {
             subclass(Ekran.Logi::class, Ekran.Logi.serializer())
             subclass(Ekran.WczytajPlik::class, Ekran.WczytajPlik.serializer())
             subclass(Ekran.WczytajKopie::class, Ekran.WczytajKopie.serializer())
+            subclass(Ekran.Rachunek::class, Ekran.Rachunek.serializer())
         }
     }
 }

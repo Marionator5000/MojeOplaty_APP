@@ -15,6 +15,16 @@ class StosTest {
         assertEquals(listOf(Ekran.Platnosci), stos)
     }
 
+    @Test fun `sąsiedni rachunek zastępuje obecny, a wstecz wraca do tabeli`() {
+        val a = Ekran.Rachunek(1, "2026-10"); val b = Ekran.Rachunek(1, "2026-12", 7)
+        stos.przejdzDo(Ekran.Rok); stos.otworz(a)
+        stos.zamien(a, b)
+        stos.zamien(a, a)
+        assertEquals(listOf(Ekran.Platnosci, Ekran.Rok, b), stos)
+        stos.wstecz()
+        assertEquals(Ekran.Rok, stos.last())
+    }
+
     @Test fun `podwójne dotknięcie otwiera ekran raz`() {
         stos.przejdzDo(Ekran.Ustawienia)
         stos.otworz(Ekran.Logi)

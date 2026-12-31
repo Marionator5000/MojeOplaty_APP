@@ -128,3 +128,14 @@ fun Pasek(tekst: String, pokaz: () -> Unit) {
     }
     HorizontalDivider(color = k.linia)
 }
+
+/** Jedna ważna liczba z podpisem. TalkBack czyta ją jako całość. */
+@Composable
+fun LiczbaWPanelu(tytul: String, wartosc: String, modifier: Modifier = Modifier, opis: String? = null) {
+    val k = LocalKolory.current
+    Column(modifier.clip(Rog).background(k.panel).border(1.dp, k.linia, Rog).padding(16.dp).semantics(mergeDescendants = true) {}, Arrangement.spacedBy(2.dp)) {
+        Text(tytul, color = k.przygaszony, style = Pismo.maly)
+        Text(wartosc, color = k.tekst, style = Pismo.duzaLiczba)
+        if (opis != null) Text(opis, color = k.przygaszony, style = Pismo.maly)
+    }
+}

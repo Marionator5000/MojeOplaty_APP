@@ -43,6 +43,8 @@ import io.github.marionator5000.rachunki.dane.PlatnosciEkran
 import io.github.marionator5000.rachunki.kopia.WczytywanieEkran
 import io.github.marionator5000.rachunki.logi.LogiEkran
 import io.github.marionator5000.rachunki.pusty.PustyEkran
+import io.github.marionator5000.rachunki.rachunek.RachunekEkran
+import io.github.marionator5000.rachunki.rachunek.RachunekViewModel
 import io.github.marionator5000.rachunki.rok.RokEkran
 import io.github.marionator5000.rachunki.rok.RokViewModel
 import io.github.marionator5000.rachunki.ustawienia.UstawieniaEkran
@@ -71,7 +73,13 @@ fun Aplikacja(kontener: Kontener) {
             entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator(), rememberViewModelStoreNavEntryDecorator()),
             entryProvider = entryProvider {
                 entry<Ekran.Platnosci> { PlatnosciEkran(dane, doUstawien = { stos.przejdzDo(Ekran.Ustawienia) }) }
-                entry<Ekran.Rok> { RokEkran(viewModel { RokViewModel(kontener.historia, createSavedStateHandle(), kontener.ustawienia.pominieteKategorie, kontener.ustawienia::ustawPominieteKategorie) }, doUstawien = { stos.przejdzDo(Ekran.Ustawienia) }) }
+                entry<Ekran.Rok> { RokEkran(viewModel { RokViewModel(kontener.historia, createSavedStateHandle(), kontener.ustawienia.pominieteKategorie, kontener.ustawienia::ustawPominieteKategorie) }, doUstawien = { stos.przejdzDo(Ekran.Ustawienia) }, otworzRachunek = { o, m -> stos.otworz(Ekran.Rachunek(o, m)) }) }
+                entry<Ekran.Rachunek> { e ->
+                    RachunekEkran(
+                        viewModel { RachunekViewModel(kontener.historia, e.oplata, e.miesiac, e.id) }, wroc = { stos.zamknij(e) },
+                        otworz = { r -> stos.zamien(e, Ekran.Rachunek(r.oplata, r.miesiac, r.id)) },
+                    )
+                }
                 entry<Ekran.Analiza> { PustyEkran(R.string.pusto_analiza_tytul, R.string.pusto_analiza) }
                 entry<Ekran.Oplaty> { PustyEkran(R.string.pusto_oplaty_tytul, R.string.pusto_oplaty) }
                 entry<Ekran.Ustawienia> {
@@ -106,6 +114,11 @@ internal fun MutableList<NavKey>.otworz(ekran: Ekran) {
 
 internal fun MutableList<NavKey>.zamknij(ekran: Ekran) {
     if (last() == ekran) wstecz()
+}
+
+/** Sąsiedni rachunek zajmuje miejsce obecnego, więc „wstecz” wraca do tabeli, a nie przez wszystkie obejrzane. */
+internal fun MutableList<NavKey>.zamien(ekran: Ekran, na: Ekran) {
+    if (last() == ekran) this[lastIndex] = na
 }
 
 internal fun MutableList<NavKey>.wstecz() {

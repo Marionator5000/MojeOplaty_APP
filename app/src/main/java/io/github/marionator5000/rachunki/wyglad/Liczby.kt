@@ -23,6 +23,21 @@ fun pelneZlote(grosze: Long): String {
 /** Zmiana ze znakiem, np. „+12”. Zero nie ma znaku. */
 fun zeZnakiem(tekst: String): String = if (tekst.startsWith("−") || tekst.all { it in "0,\u00A0złkWhm³" }) tekst else "+$tekst"
 
+/** Ilość z tysięcznych, bez zbędnych zer, np. „319” albo „2,709”. */
+fun ilosc(tysieczne: Long): String = dziesietnie(tysieczne, 3, najmniejMiejsc = 0)
+
+/** Cena jednostkowa ze stutysięcznych złotego, np. „0,5018” albo „10,69”. */
+fun cena(stutysieczne: Long): String = dziesietnie(stutysieczne, 5, najmniejMiejsc = 2)
+
+private fun dziesietnie(liczba: Long, miejsc: Int, najmniejMiejsc: Int): String {
+    val cyfry = liczba.absoluteValue.toString().padStart(miejsc + 1, '0')
+    val ulamek = cyfry.takeLast(miejsc).trimEnd('0').padEnd(najmniejMiejsc, '0')
+    return "${if (liczba < 0) "−" else ""}${grupami(cyfry.dropLast(miejsc).toLong())}${if (ulamek.isEmpty()) "" else ",$ulamek"}"
+}
+
+/** Data z zapisu rrrr-mm-dd, np. „25.09.2026”. */
+fun dzien(data: String): String = data.split("-").reversed().joinToString(".")
+
 private fun grupami(liczba: Long) = liczba.toString().reversed().chunked(3).joinToString("$NIELAMLIWA").reversed()
 
 private val DATA_I_GODZINA = DateTimeFormatter.ofPattern("d.MM.yyyy, HH:mm")
