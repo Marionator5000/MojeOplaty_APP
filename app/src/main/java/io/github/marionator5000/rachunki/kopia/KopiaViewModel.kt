@@ -97,6 +97,8 @@ class KopiaViewModel(
                 dziennik.info(MODUL, "połączono z Dyskiem")
                 wczytajKonto()
                 wczytajListe()
+                // Dane wczytane przed połączeniem nie mają jeszcze kopii, a czekanie na następną zmianę byłoby ryzykiem.
+                if (zapis.first().bezKopiiOd != null) zrobKopie()
             }
             is WynikZgody.PotrzebnaZgoda -> chwilowe.update { it.copy(okno = wynik.okno) }
             is WynikZgody.Niedostepna -> {

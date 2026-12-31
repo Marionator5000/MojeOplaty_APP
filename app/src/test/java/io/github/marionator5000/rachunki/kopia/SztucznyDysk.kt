@@ -25,6 +25,8 @@ class SztucznyDysk : AutoCloseable {
     var token = "dobry-token"
     var zegar: Instant = Instant.parse("2026-12-31T11:00:00Z")
     var psujSume = false
+    /** Warunek wyszukiwania, na którym aplikacja nie może polegać. */
+    var odmawiaj: Regex? = null
     /** Najbliższe odpowiedzi dla zapytań pasujących do wzoru: kod i powód. */
     val bledy = ArrayDeque<Triple<Regex, Int, String>>()
     private var numer = 0
@@ -74,6 +76,7 @@ class SztucznyDysk : AutoCloseable {
 
     private fun lista(w: HttpExchange, p: Map<String, String>) {
         val q = p.getValue("q")
+        if (odmawiaj?.containsMatchIn(q) == true) return odpowiedzBledem(w, 400, "invalid")
         val zawiera = Regex("name contains '([^']*)'").find(q)?.groupValues?.get(1)
         val nazwa = Regex("name = '([^']*)'").find(q)?.groupValues?.get(1)
         val typ = Regex("mimeType = '([^']*)'").find(q)?.groupValues?.get(1)

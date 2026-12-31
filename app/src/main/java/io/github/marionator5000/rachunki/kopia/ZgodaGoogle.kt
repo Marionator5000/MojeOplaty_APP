@@ -3,6 +3,7 @@ package io.github.marionator5000.rachunki.kopia
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import com.google.android.gms.auth.api.identity.AuthorizationClient
 import com.google.android.gms.auth.api.identity.AuthorizationRequest
 import com.google.android.gms.auth.api.identity.AuthorizationResult
 import com.google.android.gms.auth.api.identity.ClearTokenRequest
@@ -10,8 +11,10 @@ import com.google.android.gms.auth.api.identity.Identity
 import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.common.api.Scope
 import com.google.android.gms.tasks.Task
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.suspendCancellableCoroutine
 import java.io.IOException
+import java.util.concurrent.Executor
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
@@ -40,14 +43,16 @@ interface ZgodaGoogle {
     suspend fun uniewaznij(token: String)
 }
 
-class UslugiGoogle(context: Context) : ZgodaGoogle {
-    private val klient = Identity.getAuthorizationClient(context)
+class UslugiGoogle(private val klient: AuthorizationClient) : ZgodaGoogle {
+    constructor(context: Context) : this(Identity.getAuthorizationClient(context))
 
     override suspend fun token(): WynikZgody = try {
         val prosba = AuthorizationRequest.builder().setRequestedScopes(listOf(Scope(ZAKRES_DYSKU))).build()
         ocen(klient.authorize(prosba).poczekaj())
-    } catch (e: ApiException) {
-        WynikZgody.Niedostepna("ApiException ${e.statusCode}")
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        niedostepna(e)
     }
 
     override suspend fun uniewaznij(token: String) {
@@ -57,9 +62,12 @@ class UslugiGoogle(context: Context) : ZgodaGoogle {
 
     override fun poOknie(dane: Intent?): WynikZgody = try {
         ocen(klient.getAuthorizationResultFromIntent(dane))
-    } catch (e: ApiException) {
-        WynikZgody.Niedostepna("ApiException ${e.statusCode}")
+    } catch (e: Exception) {
+        niedostepna(e)
     }
+
+    /** Usługi Google działają poza aplikacją i mogą rzucić cokolwiek. Treść błędu bywa z adresem konta, więc jej nie ma. */
+    private fun niedostepna(e: Exception) = WynikZgody.Niedostepna(e.javaClass.simpleName + if (e is ApiException) " ${e.statusCode}" else "")
 
     private fun ocen(wynik: AuthorizationResult): WynikZgody {
         val okno = wynik.pendingIntent
@@ -76,7 +84,9 @@ class UslugiGoogle(context: Context) : ZgodaGoogle {
 /** [okno] jest puste, gdy zgody nie da się teraz uzyskać, np. bez usług Google. */
 class BrakZgodyGoogle(val okno: PendingIntent?, opis: String) : IOException(opis)
 
+/** Domyślnie wynik przychodzi przez główny wątek. Kopia w tle nie może na nim polegać, więc odbieramy go od razu. */
 private suspend fun <T> Task<T>.poczekaj(): T = suspendCancellableCoroutine { dalej ->
-    addOnSuccessListener { dalej.resume(it) }
-    addOnFailureListener { dalej.resumeWithException(it) }
+    val odRazu = Executor(Runnable::run)
+    addOnSuccessListener(odRazu) { dalej.resume(it) }
+    addOnFailureListener(odRazu) { dalej.resumeWithException(it) }
 }

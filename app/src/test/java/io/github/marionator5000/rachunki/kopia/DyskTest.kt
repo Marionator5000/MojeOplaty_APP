@@ -50,6 +50,7 @@ class DyskTest {
         serwer.dodaj("moje-oplaty-start.json")
         serwer.dodaj("moje-oplaty-2026-12-30-1200.json").wKoszu = true
         dysk.wyslijKopie("moje-oplaty-2026-12-31-1200.json", "{}", 977)
+        serwer.odmawiaj = Regex("contains")
         val lista = dysk.kopie()
         assertEquals(listOf("31", "05", "04", "03", "02", "01"), lista.map { it.nazwa.substring(20, 22) })
         assertEquals(listOf(977, null), lista.take(2).map { it.rachunkow })

@@ -111,6 +111,24 @@ class KopiaViewModelTest {
         assertNull(vm.czekaj { it.lista is ListaKopii.Sa }.zapis!!.blad)
     }
 
+    @Test fun `pierwsze połączenie od razu zapisuje dane, które nie mają kopii`() {
+        runBlocking { repo.podmien(PRZYKLAD); kopia.poZmianie() }
+        zgoda.poOknie = WynikZgody.Token(serwer.token)
+        val vm = vm()
+        vm.poOknie(Intent())
+        assertNull(vm.czekaj { it.wlasnieZapisana }.zapis!!.bezKopiiOd)
+        assertEquals(1, serwer.kopie().size)
+    }
+
+    @Test fun `połączenie po ponownej instalacji niczego nie wysyła`() {
+        serwer.dodaj("moje-oplaty-2026-12-30-1200.json")
+        zgoda.poOknie = WynikZgody.Token(serwer.token)
+        val vm = vm()
+        vm.poOknie(Intent())
+        assertEquals(1, (vm.czekaj { it.lista is ListaKopii.Sa }.lista as ListaKopii.Sa).kopie.size)
+        assertFalse(serwer.zapytania.any { it.startsWith("POST") || it.startsWith("DELETE") })
+    }
+
     @Test fun `adres konta nie trafia do logu`() {
         zgoda.poOknie = WynikZgody.Token(serwer.token)
         val vm = vm()

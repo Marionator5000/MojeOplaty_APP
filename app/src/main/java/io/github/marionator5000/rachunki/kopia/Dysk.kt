@@ -13,7 +13,7 @@ class Dysk(private val zgoda: ZgodaGoogle, private val klient: KlientDysku, priv
 
     /** Od najnowszej. */
     suspend fun kopie(): List<KopiaNaDysku> = zTokenem { token ->
-        klient.szukaj(token, "name contains '$przedrostek-' and mimeType = '$TYP_KOPII'").mapNotNull(::kopia).sortedByDescending { it.utworzono }
+        klient.szukaj(token, "mimeType = '$TYP_KOPII'").mapNotNull(::kopia).sortedByDescending { it.utworzono }
     }
 
     suspend fun wyslijKopie(nazwa: String, tresc: String, rachunkow: Int) = zTokenem { token ->
