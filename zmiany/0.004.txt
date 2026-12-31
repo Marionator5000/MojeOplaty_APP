@@ -1,0 +1,8 @@
+Wreszcie widać dane, a nie tylko sumy lat.
+
+- Rok: tabela miesiąc po miesiącu, wydatki według kategorii i porównanie z poprzednim rokiem
+- Analiza: koszt, zużycie, ceny i to, skąd wzięła się zmiana rachunku
+- szczegóły rachunku po dotknięciu kwoty: pozycje, VAT, ulgi, sąsiednie rachunki
+
+Po aktualizacji wczytaj jeszcze raz plik z historią, bo doszły w nim ceny wody.
+Rachunków jeszcze nie można dodawać ani zmieniać.

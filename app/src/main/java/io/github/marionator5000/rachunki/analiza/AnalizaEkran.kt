@@ -124,15 +124,15 @@ private fun LataPanel(s: StanAnalizy.Jest, tytul: String, opis: String, wartosci
     }
 
 @Composable
-private fun Koszt(s: StanAnalizy.Jest, m: Modifier) =
-    LataPanel(s, stringResource(R.string.analiza_koszt), stringResource(R.string.analiza_zl_rocznie), s.koszty.map { it.naZlote() }, m, naOsi) { zlote(s.koszty[it]) }
+private fun Koszt(s: StanAnalizy.Jest, modifier: Modifier) =
+    LataPanel(s, stringResource(R.string.analiza_koszt), stringResource(R.string.analiza_zl_rocznie), s.koszty.map { it.naZlote() }, modifier, naOsi) { zlote(s.koszty[it]) }
 
 @Composable
-private fun Zuzycie(s: StanAnalizy.Jest, a: AnalizaZuzycia, m: Modifier) =
-    LataPanel(s, stringResource(R.string.zuzycie), stringResource(R.string.analiza_rocznie, s.jednostka), a.lata.map { it.zuzycie / 1000.0 }, m, { naOsi(it) }) { "${ilosc(a.lata[it].zuzycie)} ${s.jednostka}" }
+private fun Zuzycie(s: StanAnalizy.Jest, a: AnalizaZuzycia, modifier: Modifier) =
+    LataPanel(s, stringResource(R.string.zuzycie), stringResource(R.string.analiza_rocznie, s.jednostka), a.lata.map { it.zuzycie / 1000.0 }, modifier, { naOsi(it) }) { "${ilosc(a.lata[it].zuzycie)} ${s.jednostka}" }
 
 @Composable
-private fun Przyczyny(s: StanAnalizy.Jest, m: Modifier) = Panel(stringResource(R.string.skad_zmiana), m, stringResource(R.string.analiza_rok_do_roku, s.rok - 1, s.rok)) {
+private fun Przyczyny(s: StanAnalizy.Jest, modifier: Modifier) = Panel(stringResource(R.string.skad_zmiana), modifier, stringResource(R.string.analiza_rok_do_roku, s.rok - 1, s.rok)) {
     when {
         s.przyczyny != null -> KaskadaPrzyczyn(s.przyczyny, s.jednostka)
         s.rok == s.lata.first() -> Tekst(stringResource(R.string.analiza_pierwszy_rok), przygaszony = true)
@@ -144,8 +144,8 @@ private fun ulamekRoku(miesiac: String) = miesiac.take(4).toInt() + (miesiac.dro
 private val zGroszami: (Double) -> String = { zlote((it * 100).roundToLong()).dropLast(3) }
 
 @Composable
-private fun Ceny(tytul: String, opis: String, ceny: List<CenaZRachunku>, wartosc: (CenaZRachunku) -> Double?, naOs: (Double) -> String, dokladnie: (CenaZRachunku) -> String, m: Modifier) =
-    Panel(tytul, m, opis) {
+private fun Ceny(tytul: String, opis: String, ceny: List<CenaZRachunku>, wartosc: (CenaZRachunku) -> Double?, naOs: (Double) -> String, dokladnie: (CenaZRachunku) -> String, modifier: Modifier) =
+    Panel(tytul, modifier, opis) {
         val dane = ceny.mapNotNull { c -> wartosc(c)?.let { Punkt(ulamekRoku(c.miesiac), it, "${nazwaMiesiaca(c.miesiac)}: ${dokladnie(c)}") } }
         if (dane.isEmpty()) return@Panel Tekst(stringResource(R.string.analiza_brak_danych), przygaszony = true)
         Schodki("$tytul. ${dane.first().opis}, ${dane.last().opis}", dane, naOs)
@@ -173,7 +173,7 @@ private fun Prad(s: StanAnalizy.Jest, a: AnalizaZuzycia) {
 }
 
 @Composable
-private fun PunktyPanel(s: StanAnalizy.Jest, a: AnalizaZuzycia, m: Modifier) = Panel(stringResource(R.string.analiza_kazdy_rachunek), m, stringResource(R.string.analiza_zuzycie_i_kwota, s.jednostka)) {
+private fun PunktyPanel(s: StanAnalizy.Jest, a: AnalizaZuzycia, modifier: Modifier) = Panel(stringResource(R.string.analiza_kazdy_rachunek), modifier, stringResource(R.string.analiza_zuzycie_i_kwota, s.jednostka)) {
     val dane = a.punkty.map {
         Punkt(it.zuzycie / 1000.0, it.rachunek.kwota.naZlote(), "${nazwaMiesiaca(it.rachunek.miesiac)}\n${ilosc(it.zuzycie)} ${s.jednostka}, ${zlote(it.rachunek.kwota)}", it.rachunek.miesiac.startsWith("${s.rok}-"))
     }
@@ -210,7 +210,7 @@ private fun ZPozycjami(s: StanAnalizy.Jest, a: AnalizaZuzycia) = Siatka(panele =
 ))
 
 @Composable
-private fun Miesiace(s: StanAnalizy.Jest, m: Modifier) = Panel(stringResource(R.string.analiza_miesiace), m, stringResource(R.string.analiza_zl_miesiecznie)) {
+private fun Miesiace(s: StanAnalizy.Jest, modifier: Modifier) = Panel(stringResource(R.string.analiza_miesiace), modifier, stringResource(R.string.analiza_zl_miesiecznie)) {
     val nazwy = stringArrayResource(R.array.miesiace)
     val dane = s.lata.flatMapIndexed { i, rok ->
         s.miesiace[i].mapIndexed { j, kwota -> Slupek(if (j == 0) rok.toString() else "", (kwota ?: 0).naZlote(), "${nazwy[j]} $rok: ${kwota?.let(::zlote) ?: stringResource(R.string.brak_rachunku)}") }
