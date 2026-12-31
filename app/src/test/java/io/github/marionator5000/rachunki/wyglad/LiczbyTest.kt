@@ -6,7 +6,7 @@ import org.junit.Test
 class LiczbyTest {
     @Test fun `ilości i ceny nie mają zbędnych zer`() {
         assertEquals(listOf("319", "2,709", "0,5", "−1", "0", "1\u00A0234"), listOf(319_000L, 2_709, 500, -1_000, 0, 1_234_000).map(::ilosc))
-        assertEquals(listOf("0,5018", "10,69", "28,00", "0,00251"), listOf(50_180L, 1_069_000, 2_800_000, 251).map(::cena))
+        assertEquals(listOf("0,5018", "0,0030", "10,69", "28,00", "0,00251"), listOf(50_180L, 300, 1_069_000, 2_800_000, 251).map(::cena))
         assertEquals("25.09.2026", dzien("2026-09-25"))
     }
 

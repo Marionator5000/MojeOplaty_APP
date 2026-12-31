@@ -39,6 +39,8 @@ import androidx.navigation3.ui.NavDisplay
 import io.github.marionator5000.rachunki.Kontener
 import io.github.marionator5000.rachunki.R
 import io.github.marionator5000.rachunki.aktualizacje.PasekAktualizacji
+import io.github.marionator5000.rachunki.analiza.AnalizaEkran
+import io.github.marionator5000.rachunki.analiza.AnalizaViewModel
 import io.github.marionator5000.rachunki.dane.PlatnosciEkran
 import io.github.marionator5000.rachunki.kopia.WczytywanieEkran
 import io.github.marionator5000.rachunki.logi.LogiEkran
@@ -80,7 +82,7 @@ fun Aplikacja(kontener: Kontener) {
                         otworz = { r -> stos.zamien(e, Ekran.Rachunek(r.oplata, r.miesiac, r.id)) },
                     )
                 }
-                entry<Ekran.Analiza> { PustyEkran(R.string.pusto_analiza_tytul, R.string.pusto_analiza) }
+                entry<Ekran.Analiza> { AnalizaEkran(viewModel { AnalizaViewModel(kontener.historia, createSavedStateHandle()) }, doUstawien = { stos.przejdzDo(Ekran.Ustawienia) }) }
                 entry<Ekran.Oplaty> { PustyEkran(R.string.pusto_oplaty_tytul, R.string.pusto_oplaty) }
                 entry<Ekran.Ustawienia> {
                     UstawieniaEkran(

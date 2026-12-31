@@ -45,6 +45,13 @@ class GeometriaTest {
         assertEquals(null, najblizszy(emptyList(), 1f, 1f, tylkoX = true))
     }
 
+    @Test fun `liczba nad słupkiem omija sąsiadów, na których by leżała`() {
+        val srodki = listOf(30f, 60f, 90f)
+        assertEquals(listOf(1), zakryte(srodki, 60f, 15f, 100f))
+        assertEquals(listOf(0, 1, 2), zakryte(srodki, 60f, 50f, 100f))
+        assertEquals("przy brzegu napis jest dosunięty w lewo", listOf(1, 2), zakryte(srodki, 90f, 40f, 100f))
+    }
+
     @Test fun `podpisy przerzedzają się, gdy brakuje miejsca`() {
         assertEquals(listOf(0, 1, 2, 3), ktorePodpisy(4, szerokosc = 20f, odstep = 30f))
         assertEquals(listOf(1, 3, 5, 7), ktorePodpisy(8, szerokosc = 50f, odstep = 30f))

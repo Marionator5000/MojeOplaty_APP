@@ -52,3 +52,10 @@ fun ktorePodpisy(ile: Int, szerokosc: Float, odstep: Float): List<Int> {
     val co = ceil(szerokosc / odstep).toInt().coerceAtLeast(1)
     return (0 until ile).filter { (ile - 1 - it) % co == 0 }
 }
+
+/** Które kolumny zasłania napis o danej szerokości, wyśrodkowany na [x], ale dosunięty do brzegu wykresu. */
+fun zakryte(srodki: List<Float>, x: Float, szerokosc: Float, szerokoscWykresu: Float): List<Int> {
+    val polowaKolumny = if (srodki.size > 1) (srodki[1] - srodki[0]) / 3 else szerokoscWykresu
+    val lewy = (x - szerokosc / 2).coerceIn(0f, maxOf(0f, szerokoscWykresu - szerokosc))
+    return srodki.indices.filter { srodki[it] + polowaKolumny > lewy && srodki[it] - polowaKolumny < lewy + szerokosc }.ifEmpty { listOf(srodki.indexOf(x)) }
+}

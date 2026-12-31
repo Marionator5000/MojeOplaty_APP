@@ -83,20 +83,22 @@ fun Przyciski(modifier: Modifier = Modifier, tresc: @Composable () -> Unit) =
 /** Jeden wybór z kilku. Wybrany ma „✓” i grubszą ramkę, więc nie polega na samym kolorze. */
 @Composable
 fun <T> Wybor(opcje: List<Pair<T, String>>, wybrana: T, modifier: Modifier = Modifier, zmien: (T) -> Unit) {
-    val k = LocalKolory.current
     FlowRow(modifier.selectableGroup(), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
-        for ((wartosc, nazwa) in opcje) {
-            val jest = wartosc == wybrana
-            Row(
-                Modifier.clip(Rog)
-                    .border(if (jest) 2.dp else 1.dp, if (jest) k.akcent else k.linia, Rog)
-                    .selectable(jest, role = Role.RadioButton) { zmien(wartosc) }
-                    .heightIn(min = WysokoscDotyku).padding(horizontal = 16.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(if (jest) "✓ $nazwa" else nazwa, color = if (jest) k.tekst else k.przygaszony, style = Pismo.przycisk)
-            }
-        }
+        for ((wartosc, nazwa) in opcje) Opcja(nazwa, wartosc == wybrana) { zmien(wartosc) }
+    }
+}
+
+@Composable
+fun Opcja(nazwa: String, jest: Boolean, wybierz: () -> Unit) {
+    val k = LocalKolory.current
+    Row(
+        Modifier.clip(Rog)
+            .border(if (jest) 2.dp else 1.dp, if (jest) k.akcent else k.linia, Rog)
+            .selectable(jest, role = Role.RadioButton, onClick = wybierz)
+            .heightIn(min = WysokoscDotyku).padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(if (jest) "✓ $nazwa" else nazwa, color = if (jest) k.tekst else k.przygaszony, style = Pismo.przycisk)
     }
 }
 

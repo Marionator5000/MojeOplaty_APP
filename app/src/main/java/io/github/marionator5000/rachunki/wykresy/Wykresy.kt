@@ -26,6 +26,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
@@ -163,10 +164,15 @@ fun Slupki(opis: String, dane: List<Slupek>, wyroznione: Set<Int>, format: (Doub
                 os(p, format)
                 dane.forEachIndexed { i, s ->
                     val mocny = i in wyroznione || i == dotkniety
-                    slupek(kol[i], p.y(s.wartosc), p.y(0.0), if (mocny) k.akcent else k.akcent.copy(alpha = 0.32f))
+                    slupek(kol[i], p.y(s.wartosc), p.y(0.0), if (mocny) k.akcent else k.akcent.copy(alpha = 0.32f).compositeOver(k.panel))
                 }
                 val glowny = wyroznione.maxOrNull()
-                if (zLiczba && glowny != null) napis(format(dane[glowny].wartosc), srodki[glowny], p.y(maxOf(dane[glowny].wartosc, 0.0)) - wiersz - dp(2.dp), gruby = true)
+                if (zLiczba && glowny != null) {
+                    val t = format(dane[glowny].wartosc)
+                    // Liczba bywa szersza od słupka, więc staje nad najwyższym z tych, na które zachodzi.
+                    val szczyt = zakryte(srodki, srodki[glowny], szerokosc(t) + dp(4.dp), size.width).maxOf { maxOf(dane[it].wartosc, 0.0) }
+                    napis(t, srodki[glowny], p.y(szczyt) - wiersz - dp(2.dp), gruby = true)
+                }
                 podpisy(p, dane.map { it.podpis }, srodki, glowny)
             }
         }

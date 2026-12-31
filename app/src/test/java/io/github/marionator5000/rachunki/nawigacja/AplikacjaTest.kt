@@ -58,7 +58,7 @@ class AplikacjaTest {
         czekajNa("Nie ma jeszcze danych")
         for ((nazwa, tresc) in listOf(
             "Rok" to "Nie ma jeszcze danych",
-            "Analiza" to "Nie ma jeszcze czego analizować",
+            "Analiza" to "Nie ma jeszcze danych",
             "Opłaty" to "Nie ma jeszcze opłat",
             "Ustawienia" to "Wygląd",
             "Płatności" to "Nie ma jeszcze danych",
@@ -73,9 +73,9 @@ class AplikacjaTest {
         uruchom()
         czekajNa("Nie ma jeszcze danych")
         zakladka("Analiza").performClick()
-        czekajNa("Nie ma jeszcze czego analizować")
+        zakladka("Analiza").assertIsSelected()
         scena.recreate()
-        czekajNa("Nie ma jeszcze czego analizować")
+        zakladka("Analiza").assertIsSelected()
     }
 
     @Test @Config(qualifiers = "pl-rPL-w800dp-h1280dp-port-xhdpi", fontScale = 2f)

@@ -26,8 +26,8 @@ fun zeZnakiem(tekst: String): String = if (tekst.startsWith("−") || tekst.all 
 /** Ilość z tysięcznych, bez zbędnych zer, np. „319” albo „2,709”. */
 fun ilosc(tysieczne: Long): String = dziesietnie(tysieczne, 3, najmniejMiejsc = 0)
 
-/** Cena jednostkowa ze stutysięcznych złotego, np. „0,5018” albo „10,69”. */
-fun cena(stutysieczne: Long): String = dziesietnie(stutysieczne, 5, najmniejMiejsc = 2)
+/** Cena jednostkowa ze stutysięcznych złotego, np. „0,5018” albo „10,69”. Ułamki złotego mają cztery miejsca, jak na fakturze. */
+fun cena(stutysieczne: Long): String = dziesietnie(stutysieczne, 5, najmniejMiejsc = if (stutysieczne.absoluteValue < 100_000) 4 else 2)
 
 private fun dziesietnie(liczba: Long, miejsc: Int, najmniejMiejsc: Int): String {
     val cyfry = liczba.absoluteValue.toString().padStart(miejsc + 1, '0')
