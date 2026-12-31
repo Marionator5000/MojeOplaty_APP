@@ -17,7 +17,7 @@ Właściciel od 13 lat prowadzi domowe opłaty w arkuszu. Arkusz jest nieczyteln
 
 ## 2. Zakres
 
-**W wersji 1:** płatności, tabela roku, analiza kategorii, szczegóły rachunku, dodawanie i poprawianie rachunków, stałe opłaty, ceny prądu i wody, przypomnienia, kopia na Dysku Google i odtwarzanie, import historii, aktualizacje, logi, wygląd dzienny i nocny.
+**W wersji 1:** płatności, tabela roku, analiza kategorii, szczegóły rachunku, dodawanie i poprawianie rachunków z pozycjami jak na fakturze, stałe opłaty, przypomnienia, kopia na Dysku Google i odtwarzanie, import historii, aktualizacje, logi, wygląd dzienny i nocny.
 
 **Poza wersją 1:** telefon, komputer, synchronizacja, drugi użytkownik, odczyt PDF i zdjęć, bieżące wydatki (zakupy, paliwo, naprawy), przychody, połączenie z bankiem, widżet.
 
@@ -48,48 +48,69 @@ Właściciel od 13 lat prowadzi domowe opłaty w arkuszu. Arkusz jest nieczyteln
 | Plik wskazany w systemowym oknie | jeden plik, działanie w tle niepewne |
 | Kopia wbudowana w Androida | niewidoczna, tylko ostatnia wersja. Wyłączamy ją, żeby nie odtworzyła starych danych obok naszej kopii |
 
+**Skąd biorą się ceny prądu i wody**
+
+| Podejście | Dlaczego tak lub nie |
+|---|---|
+| **Pozycje na rachunku z cenami z poprzedniego (wybrane przez właściciela)** | formularz wygląda jak faktura, poprawia się tylko to, co inne, nowe ceny zapamiętują się same |
+| Osobny ekran cen i automatyczny podział rachunku | trzeba pamiętać o drugim ekranie, a wynik zgadzał się na 24 z 29 faktur zamiast na 28 |
+
 ## 5. Ekrany
 
-Wzorem jest zatwierdzona makieta. Nawigacja: pasek zakładek u góry (Płatności, Rok, Analiza, Stałe i ceny, Ustawienia) i przycisk „Dodaj rachunek” widoczny zawsze. Układ działa w poziomie, w pionie i w podzielonym ekranie. Poniżej 1000 dp panele układają się jeden pod drugim.
+Wzorem jest zatwierdzona makieta. Nawigacja: pasek zakładek u góry (Płatności, Rok, Analiza, Stałe opłaty, Ustawienia) i przycisk „Dodaj rachunek” widoczny zawsze. Układ działa w poziomie, w pionie i w podzielonym ekranie. Poniżej 1000 dp panele układają się jeden pod drugim.
 
 ### 5.1 Płatności (ekran startowy)
 - Cztery liczby: do końca miesiąca, po terminie, najbliższa, średni miesiąc.
 - Oś dwóch miesięcy: słupki pewne wypełnione, prognozy przerywane.
 - Lista: data, nazwa, za ile dni, kwota, „Zapłacone”. Zaległe na górze, z tekstem „po terminie”, nie samym kolorem.
-- Wykresy: ile pieniędzy potrzeba narastająco, podział na grupy, 13 lat bez kredytu.
+- Wykresy: ile pieniędzy potrzeba narastająco, podział na kategorie, 13 lat bez kredytu.
 - „Zapłacone” działa od razu i daje 6 sekund na „Cofnij”. Datę zapłaty można potem poprawić w szczegółach.
 - Pusto: „Wszystko zapłacone. Następna płatność: …”.
 
 ### 5.2 Rok
-- Wybór roku, wydatki miesięczne według grup, ten rok i poprzedni bez kredytu.
-- Tabela: opłaty w wierszach, miesiące w kolumnach, suma, zmiana rok do roku, wykres wielu lat.
+- Wybór roku, wydatki miesięczne według kategorii, ten rok i poprzedni bez kredytu.
+- Tabela: kategorie i ich opłaty w wierszach, miesiące w kolumnach, suma, zmiana rok do roku, wykres wielu lat.
+- Kategoria ma własną sumę w każdym miesiącu. Można ją zwinąć, osobno albo wszystkie naraz. Kategoria z jedną opłatą jest na początku zwinięta.
 - Cieniowanie w wierszu: od najtańszego do najdroższego miesiąca danej opłaty. Stała kwota ma jeden jasny odcień.
 - Dotknięcie miesiąca wyróżnia kolumnę. Dotknięcie kwoty otwiera szczegóły.
 
 ### 5.3 Analiza
-- Wybór kategorii.
+- Wybór opłaty albo całej kategorii („Razem”).
 - **Prąd:** koszt, zużycie, skąd zmiana, cena kWh, opłaty stałe, każdy rachunek (kWh i zł), składniki w latach.
 - **Woda:** koszt, zużycie ciepłej i zimnej, skąd zmiana, poziom cen, każdy rachunek.
 - **Pozostałe:** koszt w latach, miesiąc po miesiącu, zmiany kwoty.
 
 ### 5.4 Szczegóły rachunku
-- Kwota, zużycie, okres, zmiana wobec rachunku sprzed roku, pozycje, wykres przyczyn, przejście do sąsiednich rachunków.
+- Kwota, zużycie, okres, zmiana wobec rachunku sprzed roku, pozycje w tym samym układzie co w formularzu, wykres przyczyn, przejście do sąsiednich rachunków.
 - „Edytuj” i „Usuń”. Usunięcie można cofnąć przez 6 sekund.
 - Przy pozycjach zawsze widać źródło: „z faktury” albo „wyliczone ze stawek”.
 
 ### 5.5 Dodaj rachunek
-- U góry kategorie, których brakuje w tym miesiącu.
-- **Prąd:** kWh, okres od (dzień po poprzednim), okres do, kwota, termin.
-- **Woda:** stan licznika ciepłej i zimnej z podpowiedzią poprzedniego, kwota, termin. Po wymianie licznika można wpisać zużycie zamiast stanu.
-- **Pozostałe:** kwota i termin.
-- Obok na żywo: wyliczenie i wynik „kwota się zgadza” albo „różnica”. Różnica **nie blokuje** zapisu.
-- Szkic przetrwa obrót, wyjście i zabicie procesu.
+Wybór opłaty, pogrupowany w kategorie. Brakujące w tym miesiącu są oznaczone.
 
-### 5.6 Stałe i ceny
-- Lista stałych opłat: średnio na miesiąc, rocznie, do uzupełnienia.
+**Prąd i woda: formularz jak faktura**
+1. **Góra:** zużycie, kwota do zapłaty, okres, termin. Przy wodzie zamiast zużycia stany liczników z podpowiedzią poprzednich.
+2. **Pozycje:** wszystkie opłaty z poprzedniego rachunku z wypełnionymi cenami. Kolumny: pozycja, ilość, cena, wartość, zmiana wobec poprzedniego. Ilości i wartości liczą się same, poprawia się tylko ceny.
+3. **Sprawdzenie:** netto, VAT, suma pozycji, kwota z rachunku i wynik „kwota się zgadza” albo „różnica”.
+
+Zasady:
+- Zmieniona cena jest wyróżniona i ma opis, np. „+3,7%, było 0,5000”.
+- **Po zapisaniu rachunku, który się zgadza, jego ceny podpowiadają się na następnym.** Aplikacja mówi, które zapamiętała.
+- Gdy jest różnica, rachunek można zapisać, ale zmienione ceny **nie przechodzą dalej**. Dzięki temu literówka nie psuje kolejnych rachunków.
+- „Cena zmieniła się w trakcie okresu” dodaje datę i drugą kolumnę cen. kWh i miesiące przed zmianą są wyliczone z dni i można je poprawić według faktury. Zmian w jednym okresie może być kilka. Na następny rachunek przechodzą ceny z ostatniej kolumny.
+- „Dodaj pozycję”: nazwa, cena i sposób liczenia: za kWh lub m³, za miesiąc albo jednorazowo. Jednorazowa (ulga, korekta) nie przechodzi dalej. Pozycja dodana po zmianie cen liczy się od daty zmiany.
+- Pozycja z ceną 0 znika z następnego rachunku.
+- Liczbę miesięcy opłat stałych i VAT można zmienić.
+
+**Pozostałe:** kwota i termin, obok poprzednie kwoty. Gaz też, dopóki właściciel nie poda pozycji z faktury. Formularz pozycji jest wspólny, więc dojdzie bez przebudowy.
+
+Szkic przetrwa obrót, wyjście i zabicie procesu.
+
+### 5.6 Stałe opłaty
+- Lista według kategorii: średnio na miesiąc dla każdej, razem rocznie, do uzupełnienia.
 - Opłata: nazwa, kategoria, kwota, co ile miesięcy, dzień, przypomnienie, ostatnia płatność.
 - Podwyżka to nowa kwota z datą. Wcześniejsze miesiące się nie zmieniają.
-- Ceny: data obowiązywania i tylko te stawki, które się zmieniły. Obok widać skutek w złotych i procentach.
+- Obok, tylko do odczytu: ceny prądu i wody z ostatniego rachunku i historia zmian.
 
 ### 5.7 Ustawienia
 - Kopia: konto, data ostatniej, „Zrób kopię teraz”, lista kopii, „Odtwórz”.
@@ -103,58 +124,52 @@ Kwoty w groszach jako liczby całkowite. Ceny jednostkowe w stutysięcznych zło
 
 | Tabela | Najważniejsze pola |
 |---|---|
-| `kategoria` | nazwa, grupa (1 z 5), rodzaj: prąd, woda, zwykła, kolejność |
-| `oplata` | kategoria, nazwa, co ile miesięcy, dzień, przypomnienie w dniach, pierwszy i ostatni miesiąc |
+| `kategoria` | nazwa, kolejność (jedna z 5) |
+| `oplata` | kategoria, nazwa, rodzaj: prąd, woda, zwykła, zwrot; stała czy z rachunku, co ile miesięcy, dzień, przypomnienie w dniach, pierwszy i ostatni miesiąc |
 | `kwota_oplaty` | opłata, od miesiąca, kwota |
-| `rachunek` | kategoria, opłata (jeśli stała), miesiąc, kwota, termin, zapłacony, data zapłaty, źródło, uwaga |
+| `rachunek` | opłata, miesiąc, kwota, termin, zapłacony, data zapłaty, czy pozycje się zgadzają, uwaga |
 | `odczyt_pradu` | rachunek, okres od i do, kWh |
 | `odczyt_wody` | rachunek, zużycie ciepłej i zimnej, stany liczników |
-| `pozycja` | rachunek, składnik, od, do, ilość, cena netto, wartość netto, VAT |
-| `stawka` | rodzaj, obowiązuje od, składniki, VAT |
-| `szkic` | kategoria, treść formularza |
+| `pozycja` | rachunek, nazwa, rodzaj składnika, sposób liczenia, od, do, ilość, cena, wartość, VAT, źródło: z faktury lub wyliczona |
+| `szkic` | opłata, treść formularza |
 
+- Nie ma osobnej tabeli cen. Podpowiadane ceny to pozycje z ostatniego rachunku tej opłaty, który się zgadza. Poprawienie starego rachunku nie zmienia nowszych.
 - Miesiąc rachunku to miesiąc terminu płatności. Tak samo liczył arkusz.
-- Jedna stała opłata daje najwyżej jeden rachunek na miesiąc. Ubezpieczenia i przeglądy to osobne opłaty w jednej kategorii.
+- Jedna stała opłata daje najwyżej jeden rachunek na miesiąc. Każde ubezpieczenie i każdy przegląd to osobna opłata. Historia ubezpieczeń jest w arkuszu w jednej kolumnie, więc trafia do osobnej, zakończonej opłaty.
 - Rachunki ze stałych opłat powstają na 60 dni naprzód. Ponowne uruchomienie nie tworzy duplikatów.
-- W jednym miesiącu może być kilka rachunków tej samej kategorii. Tabela pokazuje sumę, a dotknięcie otwiera listę do wyboru.
-- **Prognoza** nie jest zapisywana. To kwota tej samej kategorii sprzed roku, pokazywana, dopóki nie ma prawdziwego rachunku.
+- W jednym miesiącu może być kilka rachunków tej samej opłaty. Tabela pokazuje sumę, a dotknięcie otwiera listę do wyboru.
+- **Prognoza** nie jest zapisywana. To kwota tej samej opłaty sprzed roku, pokazywana, dopóki nie ma prawdziwego rachunku.
 
-### Grupy i kategorie
+### Kategorie
 
-| Grupa | Kategorie |
+| Kategoria | Opłaty |
 |---|---|
-| 1. Kredyty | kredyt mieszkaniowy (zakończony), kredyt samochodowy |
-| 2. Dom, auta i polisy | czynsz, ubezpieczenia, przeglądy aut, podatek od nieruchomości, użytkowanie wieczyste, śmieci, zwrot za ciepło |
-| 3. Prąd, woda, gaz | prąd, woda, gaz |
-| 4. Dziecko i zdrowie | przedszkole, zajęcia dodatkowe, opieka zdrowotna |
-| 5. Internet i abonamenty | internet z HBO Max, telefon, Netflix, Amazon Prime, Disney+, PS Plus |
+| 1. Mieszkanie | czynsz, woda, prąd, gaz, zwrot za ogrzewanie, podatek od nieruchomości, użytkowanie wieczyste, śmieci |
+| 2. Media | internet, telefon, Netflix, Disney+, Amazon Prime, PS Plus |
+| 3. Kredyty | kredyt samochodowy, kredyt mieszkaniowy (zakończony) |
+| 4. Ubezpieczenia i auta | ubezpieczenia, przeglądy |
+| 5. Dziecko i zdrowie | przedszkole, zajęcia dodatkowe, opieka zdrowotna |
 
-Nową kategorię można dodać przy tworzeniu stałej opłaty. Wybiera się wtedy grupę. Grup nie można dodawać, bo każda ma swój kolor.
+Kategorie 1 i 2 określił właściciel, 3–5 to propozycja. Nazwę kategorii można zmienić, a opłatę przenieść do innej. Historia przechodzi razem z opłatą. Kategorii jest zawsze 5, bo tyle kolorów da się odróżnić na wykresach w dzień i w nocy.
 
 ## 7. Obliczenia
 
-### 7.1 Prąd ze stawek
-1. Okres rachunku dzielimy na odcinki, w których obowiązuje jedna stawka.
-2. kWh rozdzielamy proporcjonalnie do liczby dni, z zaokrągleniem do pełnych kWh. Ostatni odcinek dostaje resztę.
-3. Opłaty stałe naliczamy raz za każdy pierwszy dzień miesiąca w okresie, po stawce z tego dnia.
-4. Każdy składnik zaokrąglamy do grosza netto, sumujemy osobno dla każdej stawki VAT i dopiero wtedy doliczamy VAT.
+### 7.1 Suma pozycji
+1. Wartość pozycji = ilość × cena, zaokrąglona do grosza. Ilość to kWh, m³, miesiące albo 1.
+2. Wartości sumujemy osobno dla każdej stawki VAT, doliczamy VAT i zaokrąglamy. Ceny wody są brutto, więc bez doliczania.
+3. Po zmianie cen każdy odcinek okresu liczy się osobno, z własnymi cenami i VAT.
 
-**Przykład:** okres 25.11–25.01 (62 dni), 310 kWh, nowa cena od 1.01. Do końca roku jest 37 dni, więc 310 × 37 / 62 = 185 kWh po starej cenie i 125 kWh po nowej. Opłaty stałe: grudzień po starej stawce, styczeń po nowej.
+**Podpowiedzi, które można poprawić:** miesiące to liczba pierwszych dni miesiąca w okresie. kWh przed zmianą cen to zużycie × dni przed zmianą / wszystkie dni, zaokrąglone do pełnych.
 
-**Sprawdzenie:** na 29 prawdziwych fakturach z lat 2014–2026 wynik różni się o najwyżej 10 groszy w 24 przypadkach, w tym we wszystkich od 2024 roku. Pięć wyjątków (różnice od 0,24 zł do 6,57 zł):
+**Przykład:** 300 kWh × 0,5000 zł = 150,00 zł, 2 miesiące × 10,00 zł = 20,00 zł. Netto 170,00 zł, VAT 23% to 39,10 zł, razem 209,10 zł.
 
-- opłaty stałe naliczone za niepełne miesiące (2 faktury),
-- opłata stała po starej stawce mimo zmiany w okresie (1),
-- okres zaczynający się drugiego dnia miesiąca (1),
-- wymiana licznika w trakcie okresu (1).
+**Sprawdzenie:** na 29 prawdziwych fakturach z lat 2014–2026 ten sposób daje kwotę z faktury z dokładnością do 4 groszy w 28 przypadkach. Wyjątek z 2014 roku ma opłaty naliczone za części miesiąca i wymaga dodanej pozycji. W 19 z 29 faktur cena zmieniła się w trakcie okresu, więc druga kolumna cen to częsty przypadek, a nie dodatek.
 
-Dlatego różnica nigdy nie blokuje zapisu. Test sprawdza sposób podziału, a nie same ceny: stawki pochodzą z tych samych faktur. Po podwyżce aplikacja policzy dobrze dopiero po wpisaniu nowych cen.
-
-### 7.2 Woda ze stawek
-`zimna × (woda + ścieki) + ciepła × (woda + ścieki + podgrzanie)`, ceny z dnia końca okresu.
+### 7.2 Woda
+Pozycje: woda i ścieki za wszystkie m³, podgrzanie tylko za ciepłą. Zużycie to różnica stanów liczników.
 
 ### 7.3 Kiedy kwota się zgadza
-Różnica do 10 groszy to „zgadza się”. Większa pokazuje ostrzeżenie, a różnica zapisuje się jako „ulgi i korekty”.
+Różnica do 10 groszy to „zgadza się”. Większa pokazuje ostrzeżenie i zapisuje się jako „ulgi i korekty”.
 
 ### 7.4 Skąd zmiana
 Dla dwóch okresów, gdzie `c` to średni koszt jednostki bez opłat stałych, a `u` to zużycie:
@@ -213,15 +228,15 @@ Pismo: IBM Plex Sans, liczby IBM Plex Mono, dołączone do aplikacji. Narożniki
 | tekst przygaszony | `#5A6473` | `#B5B3AD` |
 | akcent | `#1765C1` | `#E8E3D6` |
 | ostrzeżenie | `#B3261E` | `#FF8F87` |
-| grupy 1–5 | `#257DE0` `#F47230` `#00B894` `#F2A600` `#EE7FAC` | `#338CED` `#E76624` `#00A888` `#D28E05` `#E24D8B` |
+| kategorie 1–5 | `#257DE0` `#F47230` `#00B894` `#F2A600` `#EE7FAC` | `#338CED` `#E76624` `#00A888` `#D28E05` `#E24D8B` |
 
-- Kolor grupy jest wszędzie ten sam. Czerwień oznacza tylko problem.
+- Kolor kategorii jest wszędzie ten sam. Czerwień oznacza tylko problem.
 - Wykresy rysujemy sami w Compose, bez dodatkowej biblioteki. Oś zaczyna się od zera, a dotknięcie pokazuje dokładną wartość.
 - Bez drugiej skali na jednym wykresie. Pola dotyku co najmniej 48 dp. Działa przy czcionce 200% i z TalkBack, który odczytuje podsumowanie wykresu.
 
 ## 13. Testy
 
-**Automatyczne:** podział okresu i VAT, miesiące opłat stałych, skąd zmiana, zaokrąglenia, powstawanie rachunków bez duplikatów, przełom roku i luty, migracje bazy, kopia i odtworzenie w obie strony, uszkodzona kopia, ViewModele oraz główna ścieżka: dodaj rachunek, sprawdź kwotę, zapłać.
+**Automatyczne:** suma pozycji i VAT, podział okresu przy zmianie cen, przenoszenie cen na następny rachunek (i brak przenoszenia przy różnicy), miesiące opłat stałych, skąd zmiana, zaokrąglenia, powstawanie rachunków bez duplikatów, przełom roku i luty, migracje bazy, kopia i odtworzenie w obie strony, uszkodzona kopia, ViewModele oraz główna ścieżka: dodaj rachunek, sprawdź kwotę, zapłać.
 
 **Na prawdziwych danych, poza repozytorium:** sumy lat jak w arkuszu, 29 faktur za prąd z wynikiem jak w punkcie 7.1.
 
@@ -243,7 +258,7 @@ Pismo: IBM Plex Sans, liczby IBM Plex Mono, dołączone do aplikacji. Narożniki
 | 0.003 | baza, import historii, kopia i odtwarzanie |
 | 0.004 | Rok, Analiza, szczegóły rachunku |
 | 0.005 | Płatności, stałe opłaty, przypomnienia |
-| 0.006 | dodawanie rachunków, ceny, sprawdzanie kwoty |
+| 0.006 | dodawanie rachunków z pozycjami, zapamiętywanie cen, sprawdzanie kwoty |
 
 Po każdej wersji właściciel sprawdza ją na tablecie i dopiero wtedy akceptuje wydanie. Kopia powstaje **przed** funkcjami, które pozwalają zmieniać dane.
 
@@ -255,7 +270,7 @@ Po każdej wersji właściciel sprawdza ją na tablecie i dopiero wtedy akceptuj
 | Samsung blokuje instalację spoza sklepu | instrukcja w aplikacji |
 | W 2027 Google wymaga weryfikacji aplikacji spoza sklepu | rejestracja pakietu na koncie z ograniczoną dystrybucją po pierwszym buildzie |
 | Zgubiony klucz podpisu | nowa instalacja i odtworzenie z kopii |
-| Dostawca zmieni sposób rozliczania | pozycje można poprawić ręcznie, a różnica nie blokuje zapisu |
+| Dostawca zmieni sposób rozliczania | pozycje można dodać, usunąć i poprawić, a różnica nie blokuje zapisu |
 
 ## 16. Zostawione wykonawcy
 

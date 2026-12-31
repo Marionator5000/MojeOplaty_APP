@@ -11,7 +11,8 @@
 | 2026-12-31 | `applicationId` = `io.github.marionator5000.rachunki` | Neutralny, nie zależy od nazwy aplikacji | Identyfikator z nazwą |
 | 2026-12-31 | Klucz podpisu ma tylko właściciel, a do wydań służy środowisko GitHub `Moje Opłaty_wydanie` z ręcznym zatwierdzaniem | Żadne wydanie nie wyjdzie bez zgody właściciela | Klucz w sekretach całego repozytorium |
 | 2026-12-31 | Wygląd: „Konsola”, Biały na dzień i Popiół na noc | Wybór właściciela spośród makiet | Style Siatka i Kafle, 13 innych wersji nocnych |
-| 2026-12-31 | Aplikacja sama dzieli rachunek za prąd przy zmianie cen | Metoda odtwarza 24 z 29 prawdziwych faktur co do 10 groszy | Ręczne wpisywanie liczby miesięcy opłat stałych |
+| 2026-12-31 | Opłaty w 5 kategoriach, m.in. Mieszkanie i Media | Wybór właściciela | Podział na prąd, wodę i gaz osobno od czynszu |
+| 2026-12-31 | Rachunek za prąd i wodę ma pozycje jak faktura, a ceny przechodzą na następny, gdy kwota się zgadza | Pomysł właściciela. Zgadza się na 28 z 29 faktur | Osobny ekran cen i automatyczny podział (24 z 29) |
 
 ## Klucz podpisu
 
