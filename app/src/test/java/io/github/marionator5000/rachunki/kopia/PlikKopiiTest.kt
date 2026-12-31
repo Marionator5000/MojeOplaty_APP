@@ -22,13 +22,14 @@ class PlikKopiiTest {
     private val zPythona get() = javaClass.getResource("/kopia/z-pythona.json")!!.readText()
 
     @Test fun `zapis i odczyt oddają te same dane`() {
-        assertEquals(WynikOdczytu.Dobra(teraz.toOffsetDateTime(), "0.003", PRZYKLAD), odczytaj(zapis()))
+        assertEquals(WynikOdczytu.Dobra(teraz.toOffsetDateTime(), "0.003", false, PRZYKLAD), odczytaj(zapis()))
     }
 
     @Test fun `plik zapisany w Pythonie jest dobry`() {
         val wynik = odczytaj(zPythona)
         assertTrue("$wynik", wynik is WynikOdczytu.Dobra)
-        assertEquals(listOf(10000L, -2025L, 700L), (wynik as WynikOdczytu.Dobra).dane.rachunki.map { it.kwota })
+        assertTrue("sumy porównane z arkuszem", (wynik as WynikOdczytu.Dobra).zArkuszem)
+        assertEquals(listOf(10000L, -2025L, 700L), wynik.dane.rachunki.map { it.kwota })
         assertEquals("Zażółć \"gęślą\" / jaźń\nnowa linia\t— …", wynik.dane.rachunki[0].uwaga)
     }
 

@@ -28,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -37,6 +38,8 @@ import androidx.navigation3.ui.NavDisplay
 import io.github.marionator5000.rachunki.Kontener
 import io.github.marionator5000.rachunki.R
 import io.github.marionator5000.rachunki.aktualizacje.PasekAktualizacji
+import io.github.marionator5000.rachunki.dane.PlatnosciEkran
+import io.github.marionator5000.rachunki.kopia.WczytywanieEkran
 import io.github.marionator5000.rachunki.logi.LogiEkran
 import io.github.marionator5000.rachunki.pusty.PustyEkran
 import io.github.marionator5000.rachunki.ustawienia.UstawieniaEkran
@@ -48,7 +51,8 @@ fun Aplikacja(kontener: Kontener) {
     val stos = rememberNavBackStack(ZapisEkranow, Ekran.Platnosci)
     val aktualizacja by kontener.aktualizacje.stan.collectAsStateWithLifecycle()
     val obecny = stos.last()
-    LaunchedEffect(obecny) { kontener.dziennik.info("ekran", obecny.toString().lowercase()) }
+    LaunchedEffect(obecny) { kontener.dziennik.info("ekran", (obecny as Ekran).nazwaWLogu) }
+    val dane by kontener.stanDanych.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize().background(LocalKolory.current.tlo).safeDrawingPadding()) {
         PasekZakladek(Zakladka.entries.last { z -> stos.any { it == z.ekran } }) { stos.przejdzDo(it) }
         if (Ekran.Ustawienia !in stos) PasekAktualizacji(aktualizacja) { stos.przejdzDo(Ekran.Ustawienia) }
@@ -58,12 +62,17 @@ fun Aplikacja(kontener: Kontener) {
             onBack = { stos.wstecz() },
             entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator(), rememberViewModelStoreNavEntryDecorator()),
             entryProvider = entryProvider {
-                entry<Ekran.Platnosci> { PustyEkran(R.string.pusto_platnosci_tytul, R.string.pusto_platnosci) }
+                entry<Ekran.Platnosci> { PlatnosciEkran(dane, doUstawien = { stos.przejdzDo(Ekran.Ustawienia) }) }
                 entry<Ekran.Rok> { PustyEkran(R.string.pusto_rok_tytul, R.string.pusto_rok) }
                 entry<Ekran.Analiza> { PustyEkran(R.string.pusto_analiza_tytul, R.string.pusto_analiza) }
                 entry<Ekran.Oplaty> { PustyEkran(R.string.pusto_oplaty_tytul, R.string.pusto_oplaty) }
-                entry<Ekran.Ustawienia> { UstawieniaEkran(kontener, otworzLogi = { stos.otworz(Ekran.Logi) }) }
+                entry<Ekran.Ustawienia> {
+                    UstawieniaEkran(kontener, otworzLogi = { stos.otworz(Ekran.Logi) }, wczytajPlik = { stos.otworz(Ekran.WczytajPlik(it)) })
+                }
                 entry<Ekran.Logi> { LogiEkran(kontener.logi, wroc = { stos.zamknij(Ekran.Logi) }) }
+                entry<Ekran.WczytajPlik> { ekran ->
+                    WczytywanieEkran(viewModel { kontener.wczytywanieViewModel { kontener.otworzPlik(ekran.uri) } }, wroc = { stos.zamknij(ekran) })
+                }
             },
         )
     }

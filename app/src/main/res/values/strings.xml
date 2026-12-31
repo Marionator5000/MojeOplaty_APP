@@ -13,8 +13,63 @@
     <string name="pokaz">Pokaż</string>
     <string name="ladowanie">Wczytywanie…</string>
 
-    <string name="pusto_platnosci_tytul">Nie ma jeszcze płatności</string>
-    <string name="pusto_platnosci">Tu zobaczysz, co i kiedy trzeba zapłacić. Ta część aplikacji jest w budowie.</string>
+    <string name="anuluj">Anuluj</string>
+    <string name="gotowe">Gotowe</string>
+
+    <plurals name="rachunkow">
+        <item quantity="one">%1$d rachunek</item>
+        <item quantity="few">%1$d rachunki</item>
+        <item quantity="many">%1$d rachunków</item>
+        <item quantity="other">%1$d rachunku</item>
+    </plurals>
+
+    <string name="pusto_dane_tytul">Nie ma jeszcze danych</string>
+    <string name="pusto_dane">Wczytaj plik z historią opłat albo odtwórz dane z kopii.</string>
+    <string name="pusto_dane_dalej">Przejdź do ustawień</string>
+    <string name="historia_opis">Historia jest na tablecie. Lista płatności z terminami jest jeszcze w budowie.</string>
+    <string name="sumy_lat">Sumy lat</string>
+    <string name="suma_jak_w_arkuszu">✓ jak w arkuszu</string>
+    <string name="suma_jak_w_kopii">✓ jak w kopii</string>
+    <string name="suma_inna">! inna niż w pliku</string>
+
+    <string name="dane_tytul">Dane</string>
+    <string name="dane_pusto">Na tablecie nie ma jeszcze żadnych rachunków.</string>
+    <string name="dane_wczytaj">Wczytaj plik</string>
+    <string name="dane_zapisz">Zapisz do pliku</string>
+    <string name="dane_zapisano">Zapisano dane do pliku</string>
+    <string name="dane_zapisano_opis">Plik nie jest zaszyfrowany, więc trzymaj go w bezpiecznym miejscu.</string>
+    <string name="dane_zapis_blad">Nie udało się zapisać pliku</string>
+    <string name="dane_zapis_blad_rada">Sprawdź wolne miejsce albo wybierz inny folder.</string>
+    <string name="dane_blad">Nie udało się otworzyć danych</string>
+    <string name="dane_blad_rada">Zamknij aplikację i otwórz ją ponownie. Jeśli to nie pomoże, wyślij logi. Nie odinstalowuj aplikacji, bo usunie to dane z tabletu.</string>
+
+    <string name="wczytywanie_tytul">Wczytywanie danych</string>
+    <string name="wczytywanie_czytanie">Sprawdzanie pliku…</string>
+    <string name="wczytywanie_zapisywanie">Zapisywanie danych…</string>
+    <string name="wczytywanie_z_dnia">Dane z %1$s</string>
+    <string name="wczytywanie_w_pliku">W pliku: %1$s</string>
+    <string name="wczytywanie_teraz">Na tablecie: %1$s</string>
+    <string name="wczytywanie_ostrzezenie">Dane na tablecie zostaną zastąpione. Zaraz po wczytaniu da się do nich wrócić.</string>
+    <string name="wczytywanie_wczytaj">Wczytaj te dane</string>
+    <string name="wczytywanie_zastap">Zastąp dane</string>
+    <string name="wczytywanie_gotowe">Dane są wczytane</string>
+    <string name="wczytywanie_niezgodne">Dane są wczytane, ale sumy się różnią</string>
+    <string name="wczytywanie_wroc_do_poprzednich">Wróć do poprzednich danych</string>
+    <string name="wczytywanie_przywrocone">Wróciły poprzednie dane</string>
+    <string name="wczytywanie_blad">Nie udało się przeczytać pliku</string>
+    <string name="wczytywanie_blad_rada">Nic się nie zmieniło. Jeśli plik jest w internecie, sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="wczytywanie_nieudane">Nie udało się wczytać danych</string>
+    <string name="wczytywanie_nieudane_rada">Na tablecie zostały poprzednie dane. Sprawdź wolne miejsce i spróbuj ponownie. Szczegóły są w logach.</string>
+    <string name="zly_plik_obcy">To nie jest plik tej aplikacji</string>
+    <string name="zly_plik_obcy_rada">Nic się nie zmieniło. Wybierz plik, którego nazwa zaczyna się od „moje-oplaty” i kończy na „.json”.</string>
+    <string name="zly_plik_duzy">Ten plik jest za duży</string>
+    <string name="zly_plik_uszkodzony">Plik jest uszkodzony</string>
+    <string name="zly_plik_uszkodzony_rada">Nic się nie zmieniło. Pobierz plik jeszcze raz albo wybierz inną kopię.</string>
+    <string name="zly_plik_nowszy">Plik pochodzi z nowszej wersji aplikacji</string>
+    <string name="zly_plik_nowszy_rada">Nic się nie zmieniło. Zaktualizuj aplikację i wczytaj plik ponownie.</string>
+    <string name="zly_plik_sumy">Sumy lat nie zgadzają się z arkuszem</string>
+    <string name="zly_plik_sumy_rada">Nic się nie zmieniło. Plik trzeba przygotować od nowa.</string>
+
     <string name="pusto_rok_tytul">Nie ma jeszcze danych za rok</string>
     <string name="pusto_rok">Tu zobaczysz tabelę wydatków miesiąc po miesiącu. Ta część aplikacji jest w budowie.</string>
     <string name="pusto_analiza_tytul">Nie ma jeszcze czego analizować</string>

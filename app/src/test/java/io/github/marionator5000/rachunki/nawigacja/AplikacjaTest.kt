@@ -53,13 +53,13 @@ class AplikacjaTest {
 
     @Test fun `każda zakładka otwiera swój ekran`() {
         uruchom()
-        czekajNa("Nie ma jeszcze płatności")
+        czekajNa("Nie ma jeszcze danych")
         for ((nazwa, tresc) in listOf(
             "Rok" to "Nie ma jeszcze danych za rok",
             "Analiza" to "Nie ma jeszcze czego analizować",
             "Opłaty" to "Nie ma jeszcze opłat",
             "Ustawienia" to "Wygląd",
-            "Płatności" to "Nie ma jeszcze płatności",
+            "Płatności" to "Nie ma jeszcze danych",
         )) {
             zakladka(nazwa).performClick()
             czekajNa(tresc)
@@ -69,7 +69,7 @@ class AplikacjaTest {
 
     @Test fun `zakładka zostaje po obrocie`() {
         uruchom()
-        czekajNa("Nie ma jeszcze płatności")
+        czekajNa("Nie ma jeszcze danych")
         zakladka("Analiza").performClick()
         czekajNa("Nie ma jeszcze czego analizować")
         scena.recreate()
@@ -79,7 +79,7 @@ class AplikacjaTest {
     @Test @Config(qualifiers = "w800dp-h1280dp-port-xhdpi", fontScale = 2f)
     fun `przy największej czcionce da się dojść do logów`() {
         uruchom()
-        czekajNa("Nie ma jeszcze płatności")
+        czekajNa("Nie ma jeszcze danych")
         zakladka("Ustawienia").performScrollTo().performClick()
         ekran.onNodeWithText("Pokaż logi").performScrollTo().performClick()
         czekajNa("Kopiuj")
@@ -87,7 +87,7 @@ class AplikacjaTest {
 
     @Test fun `wybrany motyw zostaje po ponownym otwarciu`() {
         uruchom()
-        czekajNa("Nie ma jeszcze płatności")
+        czekajNa("Nie ma jeszcze danych")
         zakladka("Ustawienia").performClick()
         ekran.onNodeWithText("Noc").performClick()
         czekajNa("✓ Noc")
@@ -97,7 +97,7 @@ class AplikacjaTest {
 
     @Test fun `kopia logów ma nagłówek i ślad pracy`() {
         uruchom()
-        czekajNa("Nie ma jeszcze płatności")
+        czekajNa("Nie ma jeszcze danych")
         zakladka("Ustawienia").performClick()
         ekran.onNodeWithText("Pokaż logi").performScrollTo().performClick()
         czekajNa("Kopiuj")
@@ -112,7 +112,7 @@ class AplikacjaTest {
 
     @Test fun `build testowy mówi, dlaczego się nie aktualizuje`() {
         uruchom()
-        czekajNa("Nie ma jeszcze płatności")
+        czekajNa("Nie ma jeszcze danych")
         zakladka("Ustawienia").performClick()
         ekran.waitUntil(5_000) { ekran.onAllNodes(hasText("To wersja testowa", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         assertTrue(ekran.onAllNodes(hasText("Sprawdź aktualizacje") and hasClickAction()).fetchSemanticsNodes().isEmpty())
@@ -139,7 +139,7 @@ class AplikacjaTest {
         assertFalse(app.kontenerDziala)
         ekran.onNodeWithText("Wróć").performClick()
         ekran.onNodeWithText("Przejdź do aplikacji").performClick()
-        czekajNa("Nie ma jeszcze płatności")
+        czekajNa("Nie ma jeszcze danych")
         assertFalse("znacznik awarii został", app.logi.awarie.jest())
     }
 }

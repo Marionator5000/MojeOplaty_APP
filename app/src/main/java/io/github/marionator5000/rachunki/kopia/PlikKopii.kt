@@ -1,6 +1,7 @@
 package io.github.marionator5000.rachunki.kopia
 
 import io.github.marionator5000.rachunki.dane.Dane
+import io.github.marionator5000.rachunki.dane.podsumuj
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -29,7 +30,8 @@ private const val MAKS_KWOTA = 100_000_000_000L
 enum class PowodOdrzucenia { NIE_TEN_PLIK, ZA_DUZY, USZKODZONY, NOWSZA_WERSJA, NIEZGODNE_SUMY }
 
 sealed interface WynikOdczytu {
-    data class Dobra(val utworzono: OffsetDateTime, val wersjaAplikacji: String, val dane: Dane) : WynikOdczytu
+    /** [zArkuszem]: plik miał sumy lat policzone w arkuszu i zgadzają się co do grosza. */
+    data class Dobra(val utworzono: OffsetDateTime, val wersjaAplikacji: String, val zArkuszem: Boolean, val dane: Dane) : WynikOdczytu
     data class Zla(val powod: PowodOdrzucenia) : WynikOdczytu
 }
 
@@ -66,7 +68,7 @@ fun odczytajKopie(wejscie: InputStream): WynikOdczytu {
     if (dane == null || utworzono == null || !poprawne(dane)) return zla(PowodOdrzucenia.USZKODZONY)
     val kontrola = korzen["kontrola"]
     if (kontrola != null && !zgodneSumy(kontrola, dane)) return zla(PowodOdrzucenia.NIEZGODNE_SUMY)
-    return WynikOdczytu.Dobra(utworzono, korzen.tekst("aplikacja").orEmpty(), dane)
+    return WynikOdczytu.Dobra(utworzono, korzen.tekst("aplikacja").orEmpty(), zArkuszem = kontrola != null, dane)
 }
 
 fun sha256(bajty: ByteArray): String =
@@ -96,8 +98,8 @@ private fun zaGlebokie(tekst: String): Boolean {
 
 /** „kontrola” to sumy lat policzone poza aplikacją, z kolumny „Razem” w arkuszu. */
 private fun zgodneSumy(kontrola: JsonElement, dane: Dane): Boolean {
-    val oczekiwane = (kontrola as? JsonObject)?.mapValues { (it.value as? JsonPrimitive)?.longOrNull }
-    return oczekiwane == dane.rachunki.groupBy { it.miesiac.take(4) }.mapValues { (_, r) -> r.sumOf { it.kwota } }
+    val oczekiwane = (kontrola as? JsonObject)?.entries?.associate { it.key.toIntOrNull() to (it.value as? JsonPrimitive)?.longOrNull }
+    return oczekiwane == dane.podsumuj().sumyLat
 }
 
 private fun poprawne(d: Dane): Boolean {

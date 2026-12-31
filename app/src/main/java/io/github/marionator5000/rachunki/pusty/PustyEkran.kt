@@ -20,12 +20,13 @@ import io.github.marionator5000.rachunki.wyglad.Pismo
 import io.github.marionator5000.rachunki.wyglad.Tekst
 
 @Composable
-fun PustyEkran(@StringRes tytul: Int, @StringRes opis: Int) {
+fun PustyEkran(@StringRes tytul: Int, @StringRes opis: Int, dalej: @Composable () -> Unit = {}) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         Arrangement.spacedBy(8.dp),
     ) {
         Text(stringResource(tytul), Modifier.semantics { heading() }, LocalKolory.current.tekst, style = Pismo.tytul)
         Tekst(stringResource(opis), Modifier.widthIn(max = 640.dp), przygaszony = true)
+        dalej()
     }
 }

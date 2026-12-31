@@ -19,6 +19,7 @@ import io.github.marionator5000.rachunki.BuildConfig
 import io.github.marionator5000.rachunki.Kontener
 import io.github.marionator5000.rachunki.R
 import io.github.marionator5000.rachunki.aktualizacje.PanelAktualizacji
+import io.github.marionator5000.rachunki.dane.PanelDanych
 import io.github.marionator5000.rachunki.narzedzia.NarzedziaTestowe
 import io.github.marionator5000.rachunki.wyglad.Motyw
 import io.github.marionator5000.rachunki.wyglad.Panel
@@ -31,11 +32,14 @@ import io.github.marionator5000.rachunki.wyglad.Wybor
 fun UstawieniaEkran(
     kontener: Kontener,
     otworzLogi: () -> Unit,
-    vm: UstawieniaViewModel = viewModel { UstawieniaViewModel(kontener.ustawienia, kontener.aktualizacje, kontener.zakres) },
+    wczytajPlik: (uri: String) -> Unit,
+    vm: UstawieniaViewModel = viewModel { UstawieniaViewModel(kontener) },
 ) {
     val stan by vm.stan.collectAsStateWithLifecycle()
+    val dane by kontener.stanDanych.collectAsStateWithLifecycle()
     BoxWithConstraints(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
         val lewa: @Composable () -> Unit = {
+            PanelDanych(dane, stan.zapisUdany, wczytajPlik, vm::zapiszDoPliku)
             Panel(stringResource(R.string.wyglad_tytul)) {
                 Wybor(
                     listOf(

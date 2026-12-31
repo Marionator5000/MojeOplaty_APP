@@ -8,6 +8,17 @@ import kotlinx.coroutines.flow.map
 /** [sumyLat] w groszach, rosnąco według roku. */
 data class Podsumowanie(val rachunkow: Int, val sumyLat: Map<Int, Long>)
 
+fun Dane.podsumuj() = Podsumowanie(
+    rachunki.size, rachunki.groupBy { it.miesiac.take(4).toInt() }.toSortedMap().mapValues { (_, r) -> r.sumOf { it.kwota } },
+)
+
+sealed interface StanDanych {
+    data object Ladowanie : StanDanych
+    data object Pusto : StanDanych
+    data class Sa(val podsumowanie: Podsumowanie) : StanDanych
+    data object Blad : StanDanych
+}
+
 /** [poZmianie] rusza po każdej udanej zmianie danych. */
 class DaneRepozytorium(private val baza: BazaOplat, private val poZmianie: () -> Unit) {
     private val dao = baza.dane()
