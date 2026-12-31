@@ -1,0 +1,542 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "f3a31fbf73b0b68da95359455ef5a4ab",
+    "entities": [
+      {
+        "tableName": "kategoria",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `nazwa` TEXT NOT NULL, `kolejnosc` INTEGER NOT NULL, `kolor` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nazwa",
+            "columnName": "nazwa",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kolejnosc",
+            "columnName": "kolejnosc",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kolor",
+            "columnName": "kolor",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_kategoria_nazwa",
+            "unique": true,
+            "columnNames": [
+              "nazwa"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_kategoria_nazwa` ON `${TABLE_NAME}` (`nazwa`)"
+          }
+        ]
+      },
+      {
+        "tableName": "oplata",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `kategoria` INTEGER NOT NULL, `nazwa` TEXT NOT NULL, `skadKwota` TEXT NOT NULL, `zwrot` INTEGER NOT NULL, `stanyLicznikow` INTEGER NOT NULL, `jednostka` TEXT, `vat` INTEGER, `coIleMiesiecy` INTEGER, `dzien` INTEGER, `przypomnienieDni` INTEGER, `pierwszyMiesiac` TEXT, `ostatniMiesiac` TEXT, FOREIGN KEY(`kategoria`) REFERENCES `kategoria`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kategoria",
+            "columnName": "kategoria",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nazwa",
+            "columnName": "nazwa",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "skadKwota",
+            "columnName": "skadKwota",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zwrot",
+            "columnName": "zwrot",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stanyLicznikow",
+            "columnName": "stanyLicznikow",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jednostka",
+            "columnName": "jednostka",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "vat",
+            "columnName": "vat",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "coIleMiesiecy",
+            "columnName": "coIleMiesiecy",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "dzien",
+            "columnName": "dzien",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "przypomnienieDni",
+            "columnName": "przypomnienieDni",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "pierwszyMiesiac",
+            "columnName": "pierwszyMiesiac",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ostatniMiesiac",
+            "columnName": "ostatniMiesiac",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_oplata_kategoria",
+            "unique": false,
+            "columnNames": [
+              "kategoria"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_oplata_kategoria` ON `${TABLE_NAME}` (`kategoria`)"
+          },
+          {
+            "name": "index_oplata_nazwa",
+            "unique": true,
+            "columnNames": [
+              "nazwa"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_oplata_nazwa` ON `${TABLE_NAME}` (`nazwa`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "kategoria",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "kategoria"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "kwota_oplaty",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `oplata` INTEGER NOT NULL, `odMiesiaca` TEXT NOT NULL, `kwota` INTEGER NOT NULL, FOREIGN KEY(`oplata`) REFERENCES `oplata`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "oplata",
+            "columnName": "oplata",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "odMiesiaca",
+            "columnName": "odMiesiaca",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kwota",
+            "columnName": "kwota",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_kwota_oplaty_oplata_odMiesiaca",
+            "unique": true,
+            "columnNames": [
+              "oplata",
+              "odMiesiaca"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_kwota_oplaty_oplata_odMiesiaca` ON `${TABLE_NAME}` (`oplata`, `odMiesiaca`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "oplata",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "oplata"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "rachunek",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `oplata` INTEGER NOT NULL, `miesiac` TEXT NOT NULL, `kwota` INTEGER NOT NULL, `zaplacony` INTEGER NOT NULL, `termin` TEXT, `dataZaplaty` TEXT, `pozycjeZgodne` INTEGER, `uwaga` TEXT, FOREIGN KEY(`oplata`) REFERENCES `oplata`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "oplata",
+            "columnName": "oplata",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "miesiac",
+            "columnName": "miesiac",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kwota",
+            "columnName": "kwota",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zaplacony",
+            "columnName": "zaplacony",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "termin",
+            "columnName": "termin",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "dataZaplaty",
+            "columnName": "dataZaplaty",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "pozycjeZgodne",
+            "columnName": "pozycjeZgodne",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "uwaga",
+            "columnName": "uwaga",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_rachunek_oplata_miesiac",
+            "unique": false,
+            "columnNames": [
+              "oplata",
+              "miesiac"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_rachunek_oplata_miesiac` ON `${TABLE_NAME}` (`oplata`, `miesiac`)"
+          },
+          {
+            "name": "index_rachunek_miesiac",
+            "unique": false,
+            "columnNames": [
+              "miesiac"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_rachunek_miesiac` ON `${TABLE_NAME}` (`miesiac`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "oplata",
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "oplata"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "zuzycie",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rachunek` INTEGER NOT NULL, `okresOd` TEXT, `okresDo` TEXT, `ilosc` INTEGER NOT NULL, PRIMARY KEY(`rachunek`), FOREIGN KEY(`rachunek`) REFERENCES `rachunek`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "rachunek",
+            "columnName": "rachunek",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "okresOd",
+            "columnName": "okresOd",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "okresDo",
+            "columnName": "okresDo",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ilosc",
+            "columnName": "ilosc",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "rachunek"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "table": "rachunek",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "rachunek"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "odczyt_wody",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`rachunek` INTEGER NOT NULL, `ciepla` INTEGER NOT NULL, `zimna` INTEGER NOT NULL, `stanCieplej` INTEGER, `stanZimnej` INTEGER, PRIMARY KEY(`rachunek`), FOREIGN KEY(`rachunek`) REFERENCES `rachunek`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "rachunek",
+            "columnName": "rachunek",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ciepla",
+            "columnName": "ciepla",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "zimna",
+            "columnName": "zimna",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stanCieplej",
+            "columnName": "stanCieplej",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "stanZimnej",
+            "columnName": "stanZimnej",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "rachunek"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "table": "rachunek",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "rachunek"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "pozycja",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `rachunek` INTEGER NOT NULL, `kolejnosc` INTEGER NOT NULL, `nazwa` TEXT NOT NULL, `rodzaj` TEXT NOT NULL, `sposob` TEXT NOT NULL, `odDnia` TEXT, `doDnia` TEXT, `ilosc` INTEGER, `cena` INTEGER, `wartosc` INTEGER NOT NULL, `vat` INTEGER, `zrodlo` TEXT NOT NULL, FOREIGN KEY(`rachunek`) REFERENCES `rachunek`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rachunek",
+            "columnName": "rachunek",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kolejnosc",
+            "columnName": "kolejnosc",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nazwa",
+            "columnName": "nazwa",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rodzaj",
+            "columnName": "rodzaj",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sposob",
+            "columnName": "sposob",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "odDnia",
+            "columnName": "odDnia",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "doDnia",
+            "columnName": "doDnia",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ilosc",
+            "columnName": "ilosc",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "cena",
+            "columnName": "cena",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "wartosc",
+            "columnName": "wartosc",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "vat",
+            "columnName": "vat",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "zrodlo",
+            "columnName": "zrodlo",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_pozycja_rachunek",
+            "unique": false,
+            "columnNames": [
+              "rachunek"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_pozycja_rachunek` ON `${TABLE_NAME}` (`rachunek`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "rachunek",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "rachunek"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'f3a31fbf73b0b68da95359455ef5a4ab')"
+    ]
+  }
+}

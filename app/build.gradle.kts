@@ -4,6 +4,8 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.room)
 }
 
 val numer = Properties().apply { rootProject.file("version.properties").inputStream().use(::load) }.getProperty("N").trim().toInt()
@@ -77,6 +79,11 @@ android {
     }
 }
 
+// Schemat każdej wersji bazy zostaje w repozytorium. Na nim opierają się testy migracji.
+room3 {
+    schemaDirectory("$projectDir/schemas")
+}
+
 dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
@@ -92,6 +99,8 @@ dependencies {
     implementation(libs.navigation3.ui)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.core)
+    implementation(libs.room.runtime)
+    ksp(libs.room.compiler)
 
     debugImplementation(libs.compose.ui.test.manifest)
 
