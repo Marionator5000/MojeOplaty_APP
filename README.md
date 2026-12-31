@@ -2,7 +2,7 @@
 
 Aplikacja na tablet z Androidem do pilnowania domowych opłat. Pokazuje terminy, rozkłada rachunki na pozycje i oddziela podwyżki cen od zużycia.
 
-**Stan:** w budowie. Wydana wersja 0.002 to szkielet: wygląd, logi i aktualizacje. Wydania: https://github.com/Marionator5000/MojeOplaty_APP/releases
+**Stan:** w budowie. Wydana wersja 0.003 wczytuje historię, robi jej kopię na Dysku Google i umie ją odtworzyć. Rachunków nie da się jeszcze dodawać. Wydania: https://github.com/Marionator5000/MojeOplaty_APP/releases
 
 - Strona aplikacji: https://marionator5000.github.io/MojeOplaty_APP/
 - Polityka prywatności: https://marionator5000.github.io/MojeOplaty_APP/polityka-prywatnosci.html
