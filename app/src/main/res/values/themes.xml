@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Kolor tła okna widać, zanim ruszy Compose. Musi być taki sam jak tło w Kolory.kt. -->
+    <style name="Motyw.MojeOplaty" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/tlo_okna</item>
+    </style>
+    <color name="tlo_okna">#F4F6F9</color>
+</resources>

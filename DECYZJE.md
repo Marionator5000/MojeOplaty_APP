@@ -13,6 +13,11 @@
 | 2026-12-31 | Wygląd: „Konsola”, Biały na dzień i Popiół na noc | Wybór właściciela spośród makiet | Style Siatka i Kafle, 13 innych wersji nocnych |
 | 2026-12-31 | Opłaty w kategoriach, m.in. Mieszkanie i Media. Na start 5, właściciel dodaje własne kategorie i opłaty | Wybór właściciela | Stała liczba kategorii |
 | 2026-12-31 | Rachunek za prąd i wodę ma pozycje jak faktura, a ceny przechodzą na następny, gdy kwota się zgadza | Pomysł właściciela. Zgadza się na 28 z 29 faktur | Osobny ekran cen i automatyczny podział (24 z 29) |
+| 2026-12-31 | Zależności składane ręcznie, bez Hilta | Jedna aktywność i kilka klas. Zasady dopuszczają to w prostej aplikacji | Hilt |
+| 2026-12-31 | Jeden wariant bez „product flavors”, w logach `github` | Aplikacja nie trafi do Google Play, więc drugi wariant byłby martwy | Wariant `github` i `play` |
+| 2026-12-31 | R8 usuwa i optymalizuje kod, ale nie zaciemnia nazw. `mapping.txt` jest przy wydaniu | Kod jest publiczny, więc mapowanie niczego nie ujawnia, a ślad błędu z tabletu od razu wskazuje klasę | Zaciemnianie i `mapping.txt` w prywatnym miejscu |
+| 2026-12-31 | Pobieranie przez `HttpURLConnection`, wykresy i sieć bez dodatkowych bibliotek | Dwa zapytania do GitHuba nie uzasadniają zależności | OkHttp, Ktor |
+| 2026-12-31 | Build testowy ma dopisek `.test` i wyłączone aktualizacje | Stoi obok wydania i nie miesza danych ani podpisów | Ten sam pakiet |
 
 ## Klucz podpisu
 

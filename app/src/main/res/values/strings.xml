@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pl">
+    <string name="nazwa_aplikacji">Moje Opłaty</string>
+
+    <string name="zakladka_platnosci">Płatności</string>
+    <string name="zakladka_rok">Rok</string>
+    <string name="zakladka_analiza">Analiza</string>
+    <string name="zakladka_oplaty">Opłaty</string>
+    <string name="zakladka_ustawienia">Ustawienia</string>
+
+    <string name="wroc">Wróć</string>
+    <string name="cofnij">Cofnij</string>
+    <string name="pokaz">Pokaż</string>
+    <string name="ladowanie">Wczytywanie…</string>
+
+    <string name="pusto_platnosci_tytul">Nie ma jeszcze płatności</string>
+    <string name="pusto_platnosci">Tu zobaczysz, co i kiedy trzeba zapłacić. Ta część aplikacji jest w budowie.</string>
+    <string name="pusto_rok_tytul">Nie ma jeszcze danych za rok</string>
+    <string name="pusto_rok">Tu zobaczysz tabelę wydatków miesiąc po miesiącu. Ta część aplikacji jest w budowie.</string>
+    <string name="pusto_analiza_tytul">Nie ma jeszcze czego analizować</string>
+    <string name="pusto_analiza">Tu zobaczysz wykresy zużycia i cen. Ta część aplikacji jest w budowie.</string>
+    <string name="pusto_oplaty_tytul">Nie ma jeszcze opłat</string>
+    <string name="pusto_oplaty">Tu dodasz swoje kategorie i opłaty. Ta część aplikacji jest w budowie.</string>
+
+    <string name="wyglad_tytul">Wygląd</string>
+    <string name="wyglad_system">Jak w tablecie</string>
+    <string name="wyglad_dzien">Dzień</string>
+    <string name="wyglad_noc">Noc</string>
+
+    <string name="logi_tytul">Logi</string>
+    <string name="logi_opis">Zapis działania aplikacji, bez kwot i adresów e-mail. Nigdy nie wysyła się sam.</string>
+    <string name="logi_pokaz">Pokaż logi</string>
+    <string name="logi_kopiuj">Kopiuj</string>
+    <string name="logi_udostepnij">Udostępnij plik</string>
+    <string name="logi_wyczysc">Wyczyść</string>
+    <string name="logi_filtr_wszystko">Wszystko</string>
+    <string name="logi_filtr_ostrzezenia">Ostrzeżenia i błędy</string>
+    <string name="logi_filtr_bledy">Tylko błędy</string>
+    <string name="logi_skopiowano">Skopiowano logi</string>
+    <string name="logi_skopiowano_opis">Wklej je w wiadomości. Jeśli zapis jest długi, skopiowała się tylko najnowsza część. Całość wyśle „Udostępnij plik”.</string>
+    <string name="logi_wyczyszczono">Wyczyszczono logi</string>
+    <string name="logi_pusto">Nie ma żadnych wpisów.</string>
+    <string name="logi_pusto_filtr">Nie ma wpisów tego rodzaju.</string>
+    <string name="logi_blad">Nie udało się odczytać logów</string>
+    <string name="logi_blad_opis">Sprawdź, czy na tablecie jest wolne miejsce, i spróbuj ponownie.</string>
+
+    <string name="awaria_tytul">Aplikacja zamknęła się przez błąd</string>
+    <string name="awaria_opis">Zapisaliśmy, co się stało. Otwórz logi, skopiuj je i wyślij osobie, która naprawia aplikację.</string>
+    <string name="awaria_pokaz_logi">Pokaż logi</string>
+    <string name="awaria_dalej">Przejdź do aplikacji</string>
+
+    <string name="aktualizacja_tytul">Aktualizacja</string>
+    <string name="aktualizacja_wylaczona">To wersja testowa. Nie aktualizuje się sama, bo jest osobną aplikacją obok właściwej.</string>
+    <string name="aktualizacja_sprawdz">Sprawdź aktualizacje</string>
+    <string name="aktualizacja_sprawdzanie">Sprawdzanie…</string>
+    <string name="aktualizacja_aktualna">Masz najnowszą wersję</string>
+    <string name="aktualizacja_dostepna">Jest wersja %1$s</string>
+    <string name="aktualizacja_pobierz">Pobierz i zainstaluj</string>
+    <string name="aktualizacja_pobieranie">Pobieranie wersji %1$s: %2$d%%</string>
+    <string name="aktualizacja_ponow">Spróbuj ponownie</string>
+    <string name="aktualizacja_instalowanie">Potwierdź instalację w oknie systemu</string>
+    <string name="aktualizacja_instalowanie_opis">Aplikacja zamknie się na chwilę, a dane zostaną. Jeśli okno się nie pokazało, spróbuj ponownie.</string>
+    <string name="aktualizacja_brak_zgody">Potrzebna jest zgoda na instalowanie</string>
+    <string name="aktualizacja_brak_zgody_opis">Otwórz ustawienie, włącz zgodę dla tej aplikacji i wróć tutaj. Jeśli przełącznik jest szary, wyłącz najpierw „Automatyczną blokadę” w ustawieniach zabezpieczeń Samsunga.</string>
+    <string name="aktualizacja_otworz_ustawienie">Otwórz ustawienie</string>
+
+    <string name="blad_sieci">Brak połączenia z internetem</string>
+    <string name="blad_sieci_rada">Sprawdź Wi-Fi i spróbuj ponownie. Aplikacja działa dalej bez aktualizacji.</string>
+    <string name="blad_odpowiedzi">Nie udało się sprawdzić aktualizacji</string>
+    <string name="blad_odpowiedzi_rada">Serwer odpowiedział inaczej niż zwykle. Spróbuj później. Szczegóły są w logach.</string>
+    <string name="blad_pobierania">Pobieranie się nie udało</string>
+    <string name="blad_pobierania_rada">Połączenie zostało przerwane. Nic się nie zmieniło, więc możesz spróbować ponownie.</string>
+    <string name="blad_weryfikacji">Pobrany plik jest niewłaściwy</string>
+    <string name="blad_weryfikacji_rada">Nie pasuje do zapowiedzianej wersji albo ma obcy podpis, więc go usunęliśmy. Jeśli to się powtórzy, nie instaluj aplikacji ręcznie i wyślij logi.</string>
+    <string name="blad_instalacji">Instalacja się nie udała</string>
+    <string name="blad_instalacji_rada">Poprzednia wersja działa dalej. Sprawdź wolne miejsce i „Automatyczną blokadę” w ustawieniach zabezpieczeń Samsunga, potem spróbuj ponownie.</string>
+
+    <string name="o_aplikacji_tytul">O aplikacji</string>
+    <string name="o_aplikacji_wersja">Wersja %1$s</string>
+    <string name="o_aplikacji_dane">Dane są tylko na tym tablecie. Aplikacja nie ma reklam ani śledzenia.</string>
+    <string name="o_aplikacji_czcionka">Pismo: IBM Plex, licencja SIL Open Font License 1.1.</string>
+</resources>
