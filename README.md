@@ -7,5 +7,6 @@ Aplikacja na tablet z Androidem do pilnowania domowych opłat. Pokazuje terminy,
 - Strona aplikacji: https://marionator5000.github.io/MojeOplaty_APP/
 - Polityka prywatności: https://marionator5000.github.io/MojeOplaty_APP/polityka-prywatnosci.html
 - Decyzje projektowe: [DECYZJE.md](DECYZJE.md)
+- Projekt wersji 1: [projekt/2026-12-31-projekt-wersja-1.md](projekt/2026-12-31-projekt-wersja-1.md)
 
 Repozytorium jest publiczne. Nie wolno do niego dodawać prawdziwych rachunków, kopii danych, kluczy podpisu ani haseł.
