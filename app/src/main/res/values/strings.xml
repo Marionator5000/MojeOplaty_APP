@@ -102,12 +102,35 @@
     <string name="zly_plik_sumy">Sumy lat nie zgadzają się z arkuszem</string>
     <string name="zly_plik_sumy_rada">Nic się nie zmieniło. Plik trzeba przygotować od nowa.</string>
 
-    <string name="pusto_rok_tytul">Nie ma jeszcze danych za rok</string>
-    <string name="pusto_rok">Tu zobaczysz tabelę wydatków miesiąc po miesiącu. Ta część aplikacji jest w budowie.</string>
     <string name="pusto_analiza_tytul">Nie ma jeszcze czego analizować</string>
     <string name="pusto_analiza">Tu zobaczysz wykresy zużycia i cen. Ta część aplikacji jest w budowie.</string>
     <string name="pusto_oplaty_tytul">Nie ma jeszcze opłat</string>
     <string name="pusto_oplaty">Tu dodasz swoje kategorie i opłaty. Ta część aplikacji jest w budowie.</string>
+
+    <string-array name="miesiace">
+        <item>styczeń</item><item>luty</item><item>marzec</item><item>kwiecień</item><item>maj</item><item>czerwiec</item>
+        <item>lipiec</item><item>sierpień</item><item>wrzesień</item><item>październik</item><item>listopad</item><item>grudzień</item>
+    </string-array>
+    <string-array name="miesiace_skrot">
+        <item>sty</item><item>lut</item><item>mar</item><item>kwi</item><item>maj</item><item>cze</item>
+        <item>lip</item><item>sie</item><item>wrz</item><item>paź</item><item>lis</item><item>gru</item>
+    </string-array>
+    <string name="rok_poprzedni">Poprzedni rok</string>
+    <string name="rok_nastepny">Następny rok</string>
+    <string name="rok_razem">Razem %1$s</string>
+    <string name="rok_tabela">Tabela roku</string>
+    <string name="rok_tabela_opis">Kwoty w pełnych złotych. Dotknij miesiąca, żeby go wyróżnić.</string>
+    <string name="rok_suma">razem</string>
+    <string name="rok_wobec">wobec %1$d</string>
+    <string name="rok_wobec_czesc">wobec %1$d, %2$s–%3$s</string>
+    <string name="rok_wszystkie_lata">od %1$d</string>
+    <string name="rok_wiersz_razem">Razem</string>
+    <string name="zwin">Zwiń</string>
+    <string name="rozwin">Rozwiń</string>
+    <string name="zwin_wszystkie">Zwiń wszystkie</string>
+    <string name="rozwin_wszystkie">Rozwiń wszystkie</string>
+    <string name="komorka_opis">%1$s, %2$s %3$d, %4$s</string>
+    <string name="brak_rachunku">brak rachunku</string>
 
     <string name="wyglad_tytul">Wygląd</string>
     <string name="wyglad_system">Jak w tablecie</string>

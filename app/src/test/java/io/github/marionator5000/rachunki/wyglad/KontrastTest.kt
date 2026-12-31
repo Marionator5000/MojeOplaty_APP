@@ -1,7 +1,9 @@
 package io.github.marionator5000.rachunki.wyglad
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
+import io.github.marionator5000.rachunki.obliczenia.krycie
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -19,6 +21,13 @@ class KontrastTest {
             }
         }
         for (k in listOf(Bialy, Popiol)) assertTrue(kontrast(k.naAkcencie, k.akcent) >= 4.5f)
+    }
+
+    @Test fun `kwota na najciemniejszej komórce tabeli jest czytelna`() {
+        for (k in listOf(Bialy, Popiol)) {
+            val tlo = k.tloKomorki(krycie(listOf(1, 100)).last()!!).compositeOver(k.panel)
+            assertTrue("ciemne=${k.ciemne}: ${kontrast(k.tekst, tlo)}", kontrast(k.tekst, tlo) >= 4.5f)
+        }
     }
 
     @Test fun `każda paleta ma osiem różnych kolorów kategorii`() {

@@ -6,6 +6,13 @@ import io.github.marionator5000.rachunki.dane.Oplata
 import io.github.marionator5000.rachunki.dane.Rachunek
 import kotlin.math.absoluteValue
 
+sealed interface StanHistorii {
+    data object Ladowanie : StanHistorii
+    data object Pusto : StanHistorii
+    data object Blad : StanHistorii
+    data class Jest(val historia: Historia) : StanHistorii
+}
+
 /** Czego dotyczy suma. Wszystkie kwoty w tym pakiecie są w groszach. */
 sealed interface Zakres {
     data class Oplata(val id: Long) : Zakres

@@ -28,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
@@ -42,6 +43,8 @@ import io.github.marionator5000.rachunki.dane.PlatnosciEkran
 import io.github.marionator5000.rachunki.kopia.WczytywanieEkran
 import io.github.marionator5000.rachunki.logi.LogiEkran
 import io.github.marionator5000.rachunki.pusty.PustyEkran
+import io.github.marionator5000.rachunki.rok.RokEkran
+import io.github.marionator5000.rachunki.rok.RokViewModel
 import io.github.marionator5000.rachunki.ustawienia.UstawieniaEkran
 import io.github.marionator5000.rachunki.wyglad.LocalKolory
 import io.github.marionator5000.rachunki.wyglad.Pasek
@@ -68,7 +71,7 @@ fun Aplikacja(kontener: Kontener) {
             entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator(), rememberViewModelStoreNavEntryDecorator()),
             entryProvider = entryProvider {
                 entry<Ekran.Platnosci> { PlatnosciEkran(dane, doUstawien = { stos.przejdzDo(Ekran.Ustawienia) }) }
-                entry<Ekran.Rok> { PustyEkran(R.string.pusto_rok_tytul, R.string.pusto_rok) }
+                entry<Ekran.Rok> { RokEkran(viewModel { RokViewModel(kontener.historia, createSavedStateHandle()) }, doUstawien = { stos.przejdzDo(Ekran.Ustawienia) }) }
                 entry<Ekran.Analiza> { PustyEkran(R.string.pusto_analiza_tytul, R.string.pusto_analiza) }
                 entry<Ekran.Oplaty> { PustyEkran(R.string.pusto_oplaty_tytul, R.string.pusto_oplaty) }
                 entry<Ekran.Ustawienia> {

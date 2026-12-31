@@ -57,7 +57,7 @@ class AplikacjaTest {
         uruchom()
         czekajNa("Nie ma jeszcze danych")
         for ((nazwa, tresc) in listOf(
-            "Rok" to "Nie ma jeszcze danych za rok",
+            "Rok" to "Nie ma jeszcze danych",
             "Analiza" to "Nie ma jeszcze czego analizować",
             "Opłaty" to "Nie ma jeszcze opłat",
             "Ustawienia" to "Wygląd",
@@ -119,7 +119,7 @@ class AplikacjaTest {
         czekajNa("Wygląd")
         repeat(2) { scena.recreate(); czekajNa("Wygląd") }
         zakladka("Rok").performClick()
-        czekajNa("Nie ma jeszcze danych za rok")
+        czekajNa("Nie ma jeszcze danych")
         app.logi.dziennik.poczekaj()
         val ekrany = Regex("INFO ekran (\\w+)").findAll(PlikiLogow(File(app.filesDir, "logi")).wczytaj()).map { it.groupValues[1] }.toList()
         assertEquals(listOf("platnosci", "ustawienia", "rok"), ekrany)

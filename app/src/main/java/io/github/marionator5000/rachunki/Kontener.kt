@@ -26,6 +26,8 @@ import io.github.marionator5000.rachunki.kopia.WczytywanieViewModel
 import io.github.marionator5000.rachunki.logi.Dziennik
 import io.github.marionator5000.rachunki.logi.Logi
 import io.github.marionator5000.rachunki.nawigacja.Ekran
+import io.github.marionator5000.rachunki.obliczenia.Historia
+import io.github.marionator5000.rachunki.obliczenia.StanHistorii
 import io.github.marionator5000.rachunki.ustawienia.UstawieniaRepozytorium
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -66,6 +68,15 @@ class Kontener(private val context: Context, val logi: Logi) {
             emit(StanDanych.Blad)
         }
         .stateIn(zakres, SharingStarted.WhileSubscribed(5_000), StanDanych.Ladowanie)
+
+    /** Dane przeliczone do oglądania. Liczone poza głównym wątkiem i tylko wtedy, gdy ktoś na nie patrzy. */
+    val historia: StateFlow<StanHistorii> = dane.dane
+        .map { d -> if (d.rachunki.isEmpty()) StanHistorii.Pusto else StanHistorii.Jest(Historia(d)) }
+        .catch { e ->
+            dziennik.blad("dane", "nie udało się przeliczyć historii", e)
+            emit(StanHistorii.Blad)
+        }
+        .stateIn(zakres, SharingStarted.WhileSubscribed(5_000), StanHistorii.Ladowanie)
 
     val wczytywanie = Wczytywanie(dane, File(context.filesDir, "przed-wczytaniem.json"), BuildConfig.VERSION_NAME, dziennik)
 

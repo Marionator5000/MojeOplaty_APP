@@ -42,4 +42,10 @@ val Popiol = Kolory(
     kategorie = listOf(0xFF338CED, 0xFFE76624, 0xFF00A888, 0xFFD28E05, 0xFFE24D8B, 0xFF8F74F0, 0xFF7A9E22, 0xFFC062B4).map(::Color),
 )
 
+/** Kategoria zachowuje kolor po zmianie nazwy i kolejności, bo zależy on tylko od jej numeru. */
+fun Kolory.kategoria(numer: Int): Color = kategorie.getOrNull(numer - 1) ?: przygaszony
+
+/** Tło komórki tabeli. Nocą akcent jest jasny jak tekst, więc kładziemy go cieniej, żeby kwota została czytelna. */
+fun Kolory.tloKomorki(krycie: Float): Color = akcent.copy(alpha = if (ciemne) krycie * 0.75f else krycie)
+
 val LocalKolory = staticCompositionLocalOf { Bialy }
